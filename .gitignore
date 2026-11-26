@@ -1,0 +1,19 @@
+# Build output and release artifacts
+dist/
+release/
+*.zip
+
+# Local installation state
+logs/
+install-state.json
+INSTALL-STATUS.md
+
+# Development
+node_modules/
+.vscode/
+.idea/
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
