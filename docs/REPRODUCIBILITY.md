@@ -1,9 +1,42 @@
 # Reproducibility
 
-This page records what can and cannot be reproduced for v0.1.0, including a defect in
-the originally published patch and the rebuild result.
+This page records what can and cannot be reproduced for each release. v0.1.1 reuses the
+verified v0.1.0 binary and fixes the patch and the archive layout; the v0.1.0 section
+below keeps the original defect and rebuild history.
 
-## Published release
+## v0.1.1 maintenance release
+
+v0.1.1 changes no application code. The packaged `app.asar` is the verified v0.1.0
+production artifact:
+
+| Item | Value |
+| --- | --- |
+| Packaged `app.asar` SHA-256 | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
+| Packaged `app.asar` size | 254,989,993 bytes |
+| Pristine OpenCode 2.4.2 `app.asar` | `A708A3E7DC2EA844E6ACF69E15E5EE683D99D8D3B7BB255A94551CE58F7D8E4B` |
+| Upstream base | `fc31a485317970bcf6be7b431a9830aaef875731` |
+
+Changes are limited to:
+
+- the corrected `patch/0001-feat-app-add-virtual-project-folders-to-the-sidebar.patch`;
+- the documented `dist/`, `scripts/`, `patch/`, `docs/` archive layout;
+- installer path defaults, version strings and documentation.
+
+Reproduction from the release tag:
+
+```powershell
+git clone --branch v0.1.1 https://github.com/SHIRYLI/opencode-projects.git project
+git clone https://github.com/anomalyco/opencode.git upstream
+git -C upstream checkout fc31a485317970bcf6be7b431a9830aaef875731
+git -C upstream am .\project\patch\0001-feat-app-add-virtual-project-folders-to-the-sidebar.patch
+git -C upstream show --stat --oneline HEAD
+```
+
+A full rebuild from that checkout must produce an `app.asar` whose executable renderer
+files match the published artifact. The published hash is not a bit-for-bit rebuild
+target because of Vite source-map placeholder IDs, as described below.
+
+## Published release v0.1.0
 
 | Item | Value |
 | --- | --- |

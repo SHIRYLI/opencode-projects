@@ -132,8 +132,9 @@ Test on an isolated Windows profile or VM, not on a working installation:
 2. Update `CHANGELOG.md`, both READMEs, `docs/COMPATIBILITY.md` and
    `docs/PROJECT-STATS.md`.
 3. Build the ZIP with a top-level folder containing `dist/`, `scripts/`, `patch/`,
-   `docs/` and the license/notice files.
-4. Generate `SHA256SUMS.txt` over the ZIP.
+   `docs/` and the license/notice files. Starting with v0.1.1 this is automated by
+   `scripts/package-release.ps1`, which also writes the internal checksum manifest.
+4. Generate the release `SHA256SUMS.txt` over the ZIP and the key artifacts.
 5. Create a new tag and GitHub release. Attach the ZIP and checksum file. Never replace
    the previous release's assets.
 6. Verify the rendered README, badge links, download links and checksums after publishing.
