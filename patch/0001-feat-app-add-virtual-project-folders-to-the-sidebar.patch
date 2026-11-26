@@ -1,16 +1,9 @@
-﻿From 77b8147756da34546a396562b0b5c5772be04a70 Mon Sep 17 00:00:00 2001
+From 44772ce0e3236aab54f5c5bea7e47ae8bae08edb Mon Sep 17 00:00:00 2001
 From: CodeLith <codelith@localhost>
-Date: Fri, 27 Nov 2026 00:07:23 +0300
+Date: Fri, 27 Nov 2026 01:56:11 +0300
 Subject: [PATCH] feat(app): add virtual project folders to the sidebar
 
-Group sessions into user-defined folders under a "Projects" section
-without touching real project IDs: assignments live in the desktop
-persistence store, folder rows are a presentation copy of the sidebar
-rows, and the folder state survives a restart.
-
-Adds folder create/rename/delete dialogs, the "Move to project" submenu
-with the current folder checked, a chevron for collapsing a folder, and
-RU/EN copy.
+Group sessions into user-defined folders under a Projects section without touching real project IDs: assignments live in the desktop persistence store, folder rows are a presentation copy of the sidebar rows, and the folder state survives a restart.
 ---
  packages/app/src/runtime/i18n/en.ts           |  12 +
  packages/app/src/runtime/i18n/ru.ts           |  12 +
@@ -35,7 +28,7 @@ index e30ffdf..7db4554 100644
 +  "sidebar.virtual.name": "Folder name",
 +  "sidebar.virtual.delete.title": "Delete project folder?",
 +  "sidebar.virtual.delete.description":
-+    "The folder тАЬ{{name}}тАЭ will be deleted. Its sessions are kept and return to No project.",
++    "The folder “{{name}}” will be deleted. Its sessions are kept and return to No project.",
 +  "sidebar.virtual.delete.button": "Delete",
 +  "sidebar.virtual.move": "Move to project",
 +  "sidebar.virtual.other": "No project",
@@ -47,24 +40,24 @@ index 75a277d..b83572b 100644
 --- a/packages/app/src/runtime/i18n/ru.ts
 +++ b/packages/app/src/runtime/i18n/ru.ts
 @@ -1381,6 +1381,18 @@ export const dict = {
-   "sidebar.view.resetFilters": "╨б╨▒╤А╨╛╤Б╨╕╤В╤М ╤Д╨╕╨╗╤М╤В╤А╤Л",
-   "sidebar.view.markAllRead": "╨Ю╤В╨╝╨╡╤В╨╕╤В╤М ╨▓╤Б╨╡ ╨║╨░╨║ ╨┐╤А╨╛╤З╨╕╤В╨░╨╜╨╜╤Л╨╡",
-   "sidebar.view.noMatch": "╨Ф╤А╤Г╨│╨╕╤Е ╨┐╨╛╨┤╤Е╨╛╨┤╤П╤Й╨╕╤Е ╤Б╨╡╤Б╤Б╨╕╨╣ ╨╜╨╡╤В",
-+  "sidebar.virtual.projects": "╨Я╤А╨╛╨╡╨║╤В╤Л",
-+  "sidebar.virtual.add": "╨Э╨╛╨▓╨░╤П ╨┐╨░╨┐╨║╨░ ╨┐╤А╨╛╨╡╨║╤В╨░",
-+  "sidebar.virtual.folderOptions": "╨Ф╨╡╨╣╤Б╤В╨▓╨╕╤П ╤Б ╨┐╨░╨┐╨║╨╛╨╣ ╨┐╤А╨╛╨╡╨║╤В╨░",
-+  "sidebar.virtual.create.title": "╨Э╨╛╨▓╨░╤П ╨┐╨░╨┐╨║╨░ ╨┐╤А╨╛╨╡╨║╤В╨░",
-+  "sidebar.virtual.rename.title": "╨Я╨╡╤А╨╡╨╕╨╝╨╡╨╜╨╛╨▓╨░╤В╤М ╨┐╨░╨┐╨║╤Г ╨┐╤А╨╛╨╡╨║╤В╨░",
-+  "sidebar.virtual.name": "╨Э╨░╨╖╨▓╨░╨╜╨╕╨╡ ╨┐╨░╨┐╨║╨╕",
-+  "sidebar.virtual.delete.title": "╨г╨┤╨░╨╗╨╕╤В╤М ╨┐╨░╨┐╨║╤Г ╨┐╤А╨╛╨╡╨║╤В╨░?",
+   "sidebar.view.resetFilters": "Сбросить фильтры",
+   "sidebar.view.markAllRead": "Отметить все как прочитанные",
+   "sidebar.view.noMatch": "Других подходящих сессий нет",
++  "sidebar.virtual.projects": "Проекты",
++  "sidebar.virtual.add": "Новая папка проекта",
++  "sidebar.virtual.folderOptions": "Действия с папкой проекта",
++  "sidebar.virtual.create.title": "Новая папка проекта",
++  "sidebar.virtual.rename.title": "Переименовать папку проекта",
++  "sidebar.virtual.name": "Название папки",
++  "sidebar.virtual.delete.title": "Удалить папку проекта?",
 +  "sidebar.virtual.delete.description":
-+    "╨Я╨░╨┐╨║╨░ ┬л{{name}}┬╗ ╨▒╤Г╨┤╨╡╤В ╤Г╨┤╨░╨╗╨╡╨╜╨░. ╨б╨╡╤Б╤Б╨╕╨╕ ╤Б╨╛╤Е╤А╨░╨╜╤П╤В╤Б╤П ╨╕ ╨▓╨╡╤А╨╜╤Г╤В╤Б╤П ╨▓ ╤А╨░╨╖╨┤╨╡╨╗ ┬л╨С╨╡╨╖ ╨┐╤А╨╛╨╡╨║╤В╨░┬╗.",
-+  "sidebar.virtual.delete.button": "╨г╨┤╨░╨╗╨╕╤В╤М",
-+  "sidebar.virtual.move": "╨Я╨╡╤А╨╡╨╝╨╡╤Б╤В╨╕╤В╤М ╨▓ ╨┐╤А╨╛╨╡╨║╤В",
-+  "sidebar.virtual.other": "╨С╨╡╨╖ ╨┐╤А╨╛╨╡╨║╤В╨░",
-   "settings.plugins.reload": "╨Я╨╡╤А╨╡╨╖╨░╨│╤А╤Г╨╖╨╕╤В╤М",
-   "settings.plugins.status.loading": "╨Ч╨░╨│╤А╤Г╨╖╨║╨░",
-   "settings.plugins.status.failed": "╨Ю╤И╨╕╨▒╨║╨░",
++    "Папка «{{name}}» будет удалена. Сессии сохранятся и вернутся в раздел «Без проекта».",
++  "sidebar.virtual.delete.button": "Удалить",
++  "sidebar.virtual.move": "Переместить в проект",
++  "sidebar.virtual.other": "Без проекта",
+   "settings.plugins.reload": "Перезагрузить",
+   "settings.plugins.status.loading": "Загрузка",
+   "settings.plugins.status.failed": "Ошибка",
 diff --git a/packages/app/src/shell/titlebar/sidebar-customized.tsx b/packages/app/src/shell/titlebar/sidebar-customized.tsx
 index 63bd486..f1bb7b4 100644
 --- a/packages/app/src/shell/titlebar/sidebar-customized.tsx
@@ -354,11 +347,11 @@ index 63bd486..f1bb7b4 100644
 +                    <Menu.Portal>
 +                      <Menu.Content class="min-w-[180px]">
 +                        <Menu.Item onSelect={() => virtual.requestRename(value())}>
-+                          {language.t("common.rename")}тАж
++                          {language.t("common.rename")}…
 +                        </Menu.Item>
 +                        <Menu.Separator />
 +                        <Menu.Item onSelect={() => virtual.requestDelete(value())}>
-+                          {language.t("common.delete")}тАж
++                          {language.t("common.delete")}…
 +                        </Menu.Item>
 +                      </Menu.Content>
 +                    </Menu.Portal>
@@ -638,6 +631,3 @@ index 0000000..cff7c87
 +    </Dialog>
 +  )
 +}
--- 
-2.56.0.windows.3
-
