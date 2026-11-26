@@ -34,8 +34,11 @@ Folder assignments are presentation state stored in the desktop persistence stor
 (`desktop/drafts.sqlite`, key `virtual-projects`). Real sessions and projects are not
 modified.
 
-**Download:** [v0.1.0 for Windows x64](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.0/opencode-projects-v0.1.0-windows-x64.zip) ·
-[checksums](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.0/SHA256SUMS.txt)
+**Download:** [v0.1.1 for Windows x64](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.1/opencode-projects-v0.1.1-windows-x64.zip) ·
+[checksums](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.1/SHA256SUMS.txt)
+
+v0.1.1 is a maintenance release. Its `app.asar` is byte-identical to v0.1.0; a working
+v0.1.0 installation does not need to be reinstalled.
 
 ## Requirements
 
@@ -51,21 +54,22 @@ The installer checks the OpenCode version and the SHA-256 of the installed
 
 ## Installation
 
-1. Download `opencode-projects-v0.1.0-windows-x64.zip` from
+1. Download `opencode-projects-v0.1.1-windows-x64.zip` from
    [GitHub Releases](https://github.com/SHIRYLI/opencode-projects/releases).
 2. Verify the archive checksum against the published `SHA256SUMS.txt`.
-3. Extract the archive to any folder.
+3. Extract the archive to any folder. The archive contains `dist/`, `scripts/`,
+   `patch/`, `docs/` and the root documentation.
 4. Close OpenCode completely (normal exit, no forced termination).
 5. Open an external PowerShell window in the extracted folder and run:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\install-after-exit.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-after-exit.ps1
    ```
 
    Add `-Launch` to start OpenCode when installation finishes:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\install-after-exit.ps1 -Launch
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-after-exit.ps1 -Launch
    ```
 
 The script waits for OpenCode to exit, verifies the version and checksums, creates
@@ -73,12 +77,27 @@ The script waits for OpenCode to exit, verifies the version and checksums, creat
 and writes `install-state.json` and `INSTALL-STATUS.md` with the installation details.
 It never terminates processes and never touches the database, settings or session history.
 
-If you prefer the minimal path, `apply.ps1` performs the same replacement without the
-waiting wrapper:
+If you prefer the minimal path, `scripts\apply.ps1` performs the same replacement
+without the waiting wrapper:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\apply.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\apply.ps1
 ```
+
+### Archive layout
+
+```
+opencode-projects-v0.1.1/
+  dist/       app.asar, app.asar.sha256, app.asar.meta.json
+  scripts/    apply, install-after-exit, restore, build, verify, package-release
+  patch/      the upstream git-am patch
+  docs/       compatibility, update policy, reproducibility, statistics, screenshots
+  README.md, README.ru.md, CHANGELOG.md, LICENSE, THIRD-PARTY-NOTICES.md
+  SHA256SUMS.txt   checksums for every extracted file
+```
+
+`install-state.json`, `INSTALL-STATUS.md` and `logs/` are written next to the
+extracted folder's scripts, at the archive root.
 
 ## Activating the Projects section
 
@@ -111,7 +130,7 @@ directory.
 Close OpenCode completely, then run:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\restore.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\restore.ps1
 ```
 
 The script verifies the version and the backup checksum, restores the original
@@ -124,7 +143,8 @@ Do not restore a 2.4.2 backup on top of a different OpenCode version.
 
 | Modification | OpenCode Desktop | Platform | Status |
 | --- | --- | --- | --- |
-| v0.1.0 | 2.4.2 | Windows 10/11, x64 | Supported |
+| v0.1.1 | 2.4.2 | Windows 10/11, x64 | Supported |
+| v0.1.0 | 2.4.2 | Windows 10/11, x64 | Supported (same `app.asar`) |
 | — | any other version | any | Not supported |
 
 The supported upstream base is commit
@@ -153,7 +173,8 @@ full matrix and verification notes.
    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Repo C:\src\opencode
    ```
 
-4. Install the new artifact with `apply.ps1` or `install-after-exit.ps1`.
+4. Install the new artifact with `scripts\apply.ps1` or
+   `scripts\install-after-exit.ps1`.
 
 Your database, settings and history are not part of the artifact and are preserved
 across updates.
@@ -211,7 +232,8 @@ together with the installer scripts and license notices.
 | Object | SHA-256 |
 | --- | --- |
 | Original OpenCode 2.4.2 `app.asar` | `A708A3E7DC2EA844E6ACF69E15E5EE683D99D8D3B7BB255A94551CE58F7D8E4B` |
-| `opencode-projects` v0.1.0 `app.asar` | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
+| `opencode-projects` v0.1.1 `app.asar` | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
+| `opencode-projects` v0.1.0 `app.asar` (same) | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
 | `out/main/index.js` (unchanged) | `364565EC521C6087EDC22F110F596653E6DA8DC1F056977EDF44672973B2125A` |
 | `out/preload/index.cjs` (unchanged) | `92E3D5378F4BB9C766FFA918E3F079860D949163BB4443D82DF7AD198660F223` |
 

@@ -1,4 +1,4 @@
-# Security policy
+﻿# Security policy
 
 ## Supported versions
 
@@ -61,7 +61,7 @@ Windows profile and a disposable OpenCode installation.
 Each release publishes a ZIP archive and `SHA256SUMS.txt`. Before running the installer:
 
 ```powershell
-Get-FileHash .\opencode-projects-v0.1.0-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\opencode-projects-v0.1.1-windows-x64.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 

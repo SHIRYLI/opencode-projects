@@ -1,4 +1,4 @@
-# Support
+﻿# Support
 
 OpenCode Projects is maintained by one person as an unofficial modification. Support is
 best effort and happens in this repository's issue tracker.
@@ -11,7 +11,7 @@ best effort and happens in this repository's issue tracker.
 | Installer or rollback failure | [Installation problem](https://github.com/SHIRYLI/opencode-projects/issues/new?template=installation_problem.yml) |
 | Another OpenCode version | [Compatibility request](https://github.com/SHIRYLI/opencode-projects/issues/new?template=compatibility_request.yml) |
 | Feature idea | [Feature request](https://github.com/SHIRYLI/opencode-projects/issues/new?template=feature_request.yml) |
-| Vulnerability | [SECURITY.md](SECURITY.md) — private report only |
+| Vulnerability | [SECURITY.md](SECURITY.md) вЂ” private report only |
 
 There is no official chat, Discord or Telegram support channel for OpenCode Projects.
 The OpenCode community channels belong to the upstream project; do not ask its
@@ -57,7 +57,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\restore.ps1
 
 Close OpenCode completely first. If OpenCode does not launch, restore
 `resources\app.asar.backup-2.4.2-original` to `resources\app.asar` manually, or reinstall
-OpenCode Desktop 2.4.2 from the official source. Do not run the v0.1.0 rollback script
+OpenCode Desktop 2.4.2 from the official source. Do not run the v0.1.1 rollback script
 against a different OpenCode version.
 
 ## Response expectations

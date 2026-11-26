@@ -33,8 +33,11 @@
 Привязка к папкам — это состояние представления в хранилище рабочего стола
 (`desktop/drafts.sqlite`, ключ `virtual-projects`). Реальные сессии и проекты не меняются.
 
-**Скачать:** [v0.1.0 для Windows x64](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.0/opencode-projects-v0.1.0-windows-x64.zip) ·
-[контрольные суммы](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.0/SHA256SUMS.txt)
+**Скачать:** [v0.1.1 для Windows x64](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.1/opencode-projects-v0.1.1-windows-x64.zip) ·
+[контрольные суммы](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.1/SHA256SUMS.txt)
+
+v0.1.1 — техническое обслуживание. Его `app.asar` побайтно совпадает с v0.1.0,
+поэтому уже установленную v0.1.0 переустанавливать не нужно.
 
 ## Требования
 
@@ -50,21 +53,22 @@
 
 ## Установка
 
-1. Скачайте `opencode-projects-v0.1.0-windows-x64.zip` из
+1. Скачайте `opencode-projects-v0.1.1-windows-x64.zip` из
    [GitHub Releases](https://github.com/SHIRYLI/opencode-projects/releases).
 2. Сверьте контрольную сумму архива с опубликованным `SHA256SUMS.txt`.
-3. Распакуйте архив в любую папку.
+3. Распакуйте архив в любую папку. Внутри — `dist/`, `scripts/`, `patch/`, `docs/`
+   и документация в корне.
 4. Полностью закройте OpenCode штатным выходом, без принудительного завершения процессов.
 5. Откройте отдельное окно PowerShell в папке архива и выполните:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\install-after-exit.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-after-exit.ps1
    ```
 
    Чтобы приложение запустилось сразу после установки, добавьте `-Launch`:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\install-after-exit.ps1 -Launch
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-after-exit.ps1 -Launch
    ```
 
 Скрипт дожидается выхода OpenCode, проверяет версию и контрольные суммы, создаёт
@@ -72,11 +76,26 @@
 и записывает `install-state.json` и `INSTALL-STATUS.md` с данными установки.
 Он никогда не завершает процессы и не трогает базу данных, настройки и историю сессий.
 
-Минимальный вариант без ожидания — `apply.ps1`:
+Минимальный вариант без ожидания — `scripts\apply.ps1`:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\apply.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\apply.ps1
 ```
+
+### Структура архива
+
+```
+opencode-projects-v0.1.1/
+  dist/       app.asar, app.asar.sha256, app.asar.meta.json
+  scripts/    apply, install-after-exit, restore, build, verify, package-release
+  patch/      патч для upstream (git am)
+  docs/       совместимость, регламент обновлений, воспроизводимость, статистика, скриншоты
+  README.md, README.ru.md, CHANGELOG.md, LICENSE, THIRD-PARTY-NOTICES.md
+  SHA256SUMS.txt   контрольные суммы всех распакованных файлов
+```
+
+`install-state.json`, `INSTALL-STATUS.md` и `logs/` создаются рядом с папкой скриптов,
+в корне распакованного архива.
 
 ## Включение раздела «Проекты»
 
@@ -108,7 +127,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\apply.ps1
 Полностью закройте OpenCode и выполните:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\restore.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\restore.ps1
 ```
 
 Скрипт проверяет версию и контрольную сумму backup, возвращает оригинальный
@@ -121,7 +140,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\restore.ps1
 
 | Модификация | OpenCode Desktop | Платформа | Статус |
 | --- | --- | --- | --- |
-| v0.1.0 | 2.4.2 | Windows 10/11, x64 | Поддерживается |
+| v0.1.1 | 2.4.2 | Windows 10/11, x64 | Поддерживается |
+| v0.1.0 | 2.4.2 | Windows 10/11, x64 | Поддерживается (тот же `app.asar`) |
 | — | любая другая версия | любая | Не поддерживается |
 
 Поддерживаемая база upstream — коммит
@@ -149,7 +169,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\restore.ps1
    powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Repo C:\src\opencode
    ```
 
-4. Установите новый артефакт через `apply.ps1` или `install-after-exit.ps1`.
+4. Установите новый артефакт через `scripts\apply.ps1` или
+   `scripts\install-after-exit.ps1`.
 
 База данных, настройки и история не входят в артефакт и сохраняются при обновлении.
 
@@ -206,7 +227,8 @@ THIRD-PARTY-NOTICES.md атрибуция upstream
 | Объект | SHA-256 |
 | --- | --- |
 | Оригинальный `app.asar` OpenCode 2.4.2 | `A708A3E7DC2EA844E6ACF69E15E5EE683D99D8D3B7BB255A94551CE58F7D8E4B` |
-| `app.asar` OpenCode Projects v0.1.0 | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
+| `app.asar` OpenCode Projects v0.1.1 | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
+| `app.asar` OpenCode Projects v0.1.0 (тот же) | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
 | `out/main/index.js` (без изменений) | `364565EC521C6087EDC22F110F596653E6DA8DC1F056977EDF44672973B2125A` |
 | `out/preload/index.cjs` (без изменений) | `92E3D5378F4BB9C766FFA918E3F079860D949163BB4443D82DF7AD198660F223` |
 

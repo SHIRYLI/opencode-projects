@@ -4,9 +4,22 @@ All notable changes to OpenCode Projects are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.1] - 2026-11-27
 
-Documentation and repository maintenance. The v0.1.0 binary is unchanged.
+Maintenance release. The packaged `app.asar` is byte-identical to v0.1.0; a working
+v0.1.0 installation does not need to be reinstalled.
+
+### Fixed
+
+- Replaced the v0.1.0 patch with a regenerated version that applies cleanly to
+  OpenCode Desktop 2.4.2. The published patch failed on `ru.ts` because of corrupted
+  Cyrillic context lines. See [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+- Release archive now follows the documented layout: `dist/`, `scripts/`, `patch/`,
+  `docs/` and the root documentation. The v0.1.0 archive kept the scripts at the
+  archive root and omitted the patch and docs.
+- Installer and rollback scripts now resolve the artifact from `..\dist`, matching
+  both the repository and the archive layout, and write state files to the archive
+  root.
 
 ### Added
 
@@ -15,16 +28,25 @@ Documentation and repository maintenance. The v0.1.0 binary is unchanged.
 - `CONTRIBUTING.md`, `SECURITY.md` and `SUPPORT.md`.
 - Compatibility matrix, upstream update runbook, reproducibility notes and baseline
   statistics in `docs/`.
+- `scripts/package-release.ps1` for assembling and checksumming the release archive.
 - Monochrome release, license, platform, compatibility and download badges in both
   READMEs.
 - Direct download links and support/contributing/security links.
 
-### Fixed
+### Changed
 
-- Replaced the v0.1.0 patch with a regenerated version that applies cleanly to
-  OpenCode Desktop 2.4.2. The published patch failed on `ru.ts` because of corrupted
-  Cyrillic context lines. The tag and release assets are unchanged; see
-  [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+- Project version synchronized across scripts, issue forms, READMEs and docs.
+- Release archive includes the corrected patch, all scripts, and compatibility,
+  update and reproducibility documentation.
+- Both READMEs document the archive layout and the v0.1.0/v0.1.1 compatibility
+  relationship.
+
+### Unchanged
+
+- Application functionality, the renderer payload and the OpenCode Desktop 2.4.2
+  compatibility target.
+- `dist/app.asar` SHA-256
+  `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1`.
 
 ## [0.1.0] - 2026-11-27
 

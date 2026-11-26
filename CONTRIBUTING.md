@@ -1,4 +1,4 @@
-# Contributing
+﻿# Contributing
 
 OpenCode Projects is a narrow interface modification for one OpenCode Desktop build. Small,
 verifiable changes are preferred over broad rewrites.
@@ -7,7 +7,7 @@ verifiable changes are preferred over broad rewrites.
 
 - Read [SUPPORT.md](SUPPORT.md) and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - Confirm the setup is supported: OpenCode Desktop **2.4.2**, Windows 10/11 **x64**,
-  OpenCode Projects **v0.1.0**.
+  OpenCode Projects **v0.1.1**.
 - Search existing issues. Duplicates are closed with a link.
 - Use the matching issue form. Blank issues are disabled so that reports include the
   details needed to reproduce them.
