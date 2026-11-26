@@ -128,7 +128,7 @@ $outRoot = [System.IO.Path]::GetFullPath($OutDir).TrimEnd('\')
 $bunPath = Resolve-BunPath $Bun
 $asarPath = Resolve-AsarPath $AsarCli
 
-Write-Host 'OpenCode Desktop: virtual project folders v0.1.0 (build)'
+Write-Host 'OpenCode Desktop: virtual project folders v0.1.1 (build)'
 Write-Host "Repository:   $repoRoot"
 Write-Host "Installation: $installRoot"
 Write-Host "bun:          $bunPath"

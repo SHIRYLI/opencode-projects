@@ -35,8 +35,8 @@ $ErrorActionPreference = 'Stop'
 $scriptRoot = $PSScriptRoot
 if (-not $scriptRoot) { $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $InstallDir) { $InstallDir = Join-Path $env:LOCALAPPDATA 'Programs\ai.opencode.desktop' }
-if (-not $Artifact) { $Artifact = Join-Path $scriptRoot 'dist\app.asar' }
-if (-not $Checksum) { $Checksum = Join-Path $scriptRoot 'dist\app.asar.sha256' }
+if (-not $Artifact) { $Artifact = Join-Path $scriptRoot '..\dist\app.asar' }
+if (-not $Checksum) { $Checksum = Join-Path $scriptRoot '..\dist\app.asar.sha256' }
 
 $supportedVersion = '2.4.2'
 $originalSha256 = 'A708A3E7DC2EA844E6ACF69E15E5EE683D99D8D3B7BB255A94551CE58F7D8E4B'
@@ -64,7 +64,7 @@ $target = Join-Path $resources 'app.asar'
 $backup = Join-Path $resources $backupName
 $incoming = Join-Path $resources 'app.asar.incoming'
 
-Write-Host 'OpenCode Desktop: virtual project folders v0.1.0 (apply)'
+Write-Host 'OpenCode Desktop: virtual project folders v0.1.1 (apply)'
 Write-Host "Installation: $installRoot"
 
 Write-Step 'Checking the installation'

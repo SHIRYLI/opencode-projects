@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  Installs the prepared OpenCode Projects v0.1.0 artifact after OpenCode has exited,
+  Installs the prepared OpenCode Projects v0.1.1 artifact after OpenCode has exited,
   then records the installation state and hashes.
 
 .DESCRIPTION
@@ -35,12 +35,12 @@ $ErrorActionPreference = 'Stop'
 $scriptRoot = $PSScriptRoot
 if (-not $scriptRoot) { $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $InstallDir) { $InstallDir = Join-Path $env:LOCALAPPDATA 'Programs\ai.opencode.desktop' }
-if (-not $Artifact) { $Artifact = Join-Path $scriptRoot 'dist\app.asar' }
-if (-not $Checksum) { $Checksum = Join-Path $scriptRoot 'dist\app.asar.sha256' }
-if (-not $StateRoot) { $StateRoot = $scriptRoot }
+if (-not $Artifact) { $Artifact = Join-Path $scriptRoot '..\dist\app.asar' }
+if (-not $Checksum) { $Checksum = Join-Path $scriptRoot '..\dist\app.asar.sha256' }
+if (-not $StateRoot) { $StateRoot = Split-Path -Parent $scriptRoot }
 
 $supportedVersion = '2.4.2'
-$modificationVersion = '0.1.0'
+$modificationVersion = '0.1.1'
 $sourceCommit = '77b8147756da34546a396562b0b5c5772be04a70'
 $originalSha256 = 'A708A3E7DC2EA844E6ACF69E15E5EE683D99D8D3B7BB255A94551CE58F7D8E4B'
 $expectedArtifactSha256 = '1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1'
@@ -140,7 +140,7 @@ function Get-ConfigSnapshot {
   }
 }
 
-Write-Log 'OpenCode Projects v0.1.0: install after exit'
+Write-Log 'OpenCode Projects v0.1.1: install after exit'
 Write-Log "Installation: $installRoot"
 Write-Log "Artifact:     $Artifact"
 Write-Log "State root:   $stateRootFull"

@@ -56,7 +56,7 @@ if ($Backup) {
 }
 $incoming = Join-Path $resources 'app.asar.incoming'
 
-Write-Host 'OpenCode Desktop: virtual project folders v0.1.0 (restore)'
+Write-Host 'OpenCode Desktop: virtual project folders v0.1.1 (restore)'
 Write-Host "Installation: $installRoot"
 
 Write-Step 'Checking the installation'
