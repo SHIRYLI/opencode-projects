@@ -1,0 +1,643 @@
+﻿From 77b8147756da34546a396562b0b5c5772be04a70 Mon Sep 17 00:00:00 2001
+From: CodeLith <codelith@localhost>
+Date: Fri, 27 Nov 2026 00:07:23 +0300
+Subject: [PATCH] feat(app): add virtual project folders to the sidebar
+
+Group sessions into user-defined folders under a "Projects" section
+without touching real project IDs: assignments live in the desktop
+persistence store, folder rows are a presentation copy of the sidebar
+rows, and the folder state survives a restart.
+
+Adds folder create/rename/delete dialogs, the "Move to project" submenu
+with the current folder checked, a chevron for collapsing a folder, and
+RU/EN copy.
+---
+ packages/app/src/runtime/i18n/en.ts           |  12 +
+ packages/app/src/runtime/i18n/ru.ts           |  12 +
+ .../src/shell/titlebar/sidebar-customized.tsx | 202 ++++++++++++--
+ .../src/shell/titlebar/virtual-projects.tsx   | 248 ++++++++++++++++++
+ 4 files changed, 451 insertions(+), 23 deletions(-)
+ create mode 100644 packages/app/src/shell/titlebar/virtual-projects.tsx
+
+diff --git a/packages/app/src/runtime/i18n/en.ts b/packages/app/src/runtime/i18n/en.ts
+index e30ffdf..7db4554 100644
+--- a/packages/app/src/runtime/i18n/en.ts
++++ b/packages/app/src/runtime/i18n/en.ts
+@@ -961,6 +961,18 @@ export const dict = {
+   "sidebar.view.resetFilters": "Reset filters",
+   "sidebar.view.markAllRead": "Mark all as read",
+   "sidebar.view.noMatch": "No other sessions match",
++  "sidebar.virtual.projects": "Projects",
++  "sidebar.virtual.add": "New project folder",
++  "sidebar.virtual.folderOptions": "Project folder actions",
++  "sidebar.virtual.create.title": "New project folder",
++  "sidebar.virtual.rename.title": "Rename project folder",
++  "sidebar.virtual.name": "Folder name",
++  "sidebar.virtual.delete.title": "Delete project folder?",
++  "sidebar.virtual.delete.description":
++    "The folder тАЬ{{name}}тАЭ will be deleted. Its sessions are kept and return to No project.",
++  "sidebar.virtual.delete.button": "Delete",
++  "sidebar.virtual.move": "Move to project",
++  "sidebar.virtual.other": "No project",
+   "tabs.groups.menu": "Group tabs",
+   "tabs.groups.groupBy": "Automatic grouping",
+   "tabs.groups.mode.none": "None",
+diff --git a/packages/app/src/runtime/i18n/ru.ts b/packages/app/src/runtime/i18n/ru.ts
+index 75a277d..b83572b 100644
+--- a/packages/app/src/runtime/i18n/ru.ts
++++ b/packages/app/src/runtime/i18n/ru.ts
+@@ -1381,6 +1381,18 @@ export const dict = {
+   "sidebar.view.resetFilters": "╨б╨▒╤А╨╛╤Б╨╕╤В╤М ╤Д╨╕╨╗╤М╤В╤А╤Л",
+   "sidebar.view.markAllRead": "╨Ю╤В╨╝╨╡╤В╨╕╤В╤М ╨▓╤Б╨╡ ╨║╨░╨║ ╨┐╤А╨╛╤З╨╕╤В╨░╨╜╨╜╤Л╨╡",
+   "sidebar.view.noMatch": "╨Ф╤А╤Г╨│╨╕╤Е ╨┐╨╛╨┤╤Е╨╛╨┤╤П╤Й╨╕╤Е ╤Б╨╡╤Б╤Б╨╕╨╣ ╨╜╨╡╤В",
++  "sidebar.virtual.projects": "╨Я╤А╨╛╨╡╨║╤В╤Л",
++  "sidebar.virtual.add": "╨Э╨╛╨▓╨░╤П ╨┐╨░╨┐╨║╨░ ╨┐╤А╨╛╨╡╨║╤В╨░",
++  "sidebar.virtual.folderOptions": "╨Ф╨╡╨╣╤Б╤В╨▓╨╕╤П ╤Б ╨┐╨░╨┐╨║╨╛╨╣ ╨┐╤А╨╛╨╡╨║╤В╨░",
++  "sidebar.virtual.create.title": "╨Э╨╛╨▓╨░╤П ╨┐╨░╨┐╨║╨░ ╨┐╤А╨╛╨╡╨║╤В╨░",
++  "sidebar.virtual.rename.title": "╨Я╨╡╤А╨╡╨╕╨╝╨╡╨╜╨╛╨▓╨░╤В╤М ╨┐╨░╨┐╨║╤Г ╨┐╤А╨╛╨╡╨║╤В╨░",
++  "sidebar.virtual.name": "╨Э╨░╨╖╨▓╨░╨╜╨╕╨╡ ╨┐╨░╨┐╨║╨╕",
++  "sidebar.virtual.delete.title": "╨г╨┤╨░╨╗╨╕╤В╤М ╨┐╨░╨┐╨║╤Г ╨┐╤А╨╛╨╡╨║╤В╨░?",
++  "sidebar.virtual.delete.description":
++    "╨Я╨░╨┐╨║╨░ ┬л{{name}}┬╗ ╨▒╤Г╨┤╨╡╤В ╤Г╨┤╨░╨╗╨╡╨╜╨░. ╨б╨╡╤Б╤Б╨╕╨╕ ╤Б╨╛╤Е╤А╨░╨╜╤П╤В╤Б╤П ╨╕ ╨▓╨╡╤А╨╜╤Г╤В╤Б╤П ╨▓ ╤А╨░╨╖╨┤╨╡╨╗ ┬л╨С╨╡╨╖ ╨┐╤А╨╛╨╡╨║╤В╨░┬╗.",
++  "sidebar.virtual.delete.button": "╨г╨┤╨░╨╗╨╕╤В╤М",
++  "sidebar.virtual.move": "╨Я╨╡╤А╨╡╨╝╨╡╤Б╤В╨╕╤В╤М ╨▓ ╨┐╤А╨╛╨╡╨║╤В",
++  "sidebar.virtual.other": "╨С╨╡╨╖ ╨┐╤А╨╛╨╡╨║╤В╨░",
+   "settings.plugins.reload": "╨Я╨╡╤А╨╡╨╖╨░╨│╤А╤Г╨╖╨╕╤В╤М",
+   "settings.plugins.status.loading": "╨Ч╨░╨│╤А╤Г╨╖╨║╨░",
+   "settings.plugins.status.failed": "╨Ю╤И╨╕╨▒╨║╨░",
+diff --git a/packages/app/src/shell/titlebar/sidebar-customized.tsx b/packages/app/src/shell/titlebar/sidebar-customized.tsx
+index 63bd486..f1bb7b4 100644
+--- a/packages/app/src/shell/titlebar/sidebar-customized.tsx
++++ b/packages/app/src/shell/titlebar/sidebar-customized.tsx
+@@ -6,6 +6,7 @@ import type { SessionInfo } from "@opencode/client/promise"
+ import { Button } from "@opencode/ui/button"
+ import { Icon } from "@opencode/ui/icon"
+ import { IconButton } from "@opencode/ui/icon-button"
++import { Menu } from "@opencode/ui/menu"
+ import { displayName } from "@opencode/ui/project-avatar"
+ import { homeSessionsQuery } from "@/home/sessions/queries"
+ import { useLanguage } from "@/runtime/i18n/language"
+@@ -23,6 +24,13 @@ import { ProjectSessionRow } from "./project-session-row"
+ import { isSidebarSessionActivity, mergeSidebarSessions } from "./sidebar-sessions"
+ import type { TabStripLeading, TabStripSection } from "./tab-strip"
+ import { SidebarViewMenu } from "./sidebar-view-menu"
++import {
++  createVirtualProjects,
++  isVirtualProjectID,
++  sessionRowKey,
++  VirtualProjectMenu,
++  VirtualProjectsHeader,
++} from "./virtual-projects"
+ import {
+   SIDEBAR_GROUPINGS,
+   SIDEBAR_ORDERINGS,
+@@ -168,6 +176,12 @@ export function SidebarCustomized(props: {
+     collapsed: view.collapsed,
+   })
+ 
++  const virtual = createVirtualProjects()
++
++  // Folders only reshape the project grouping; every other grouping, every native project and every row itself stays
++  // as it was. With no folders the layer is off and the sidebar shows the standard project view.
++  const virtualActive = () => virtual.enabled() && grouping() === "project"
++
+   // Status is the one per-row read that walks the whole session store, so only work it out when it changes the view.
+   const needsStatus = () => view.ordering === "attention" || local.filters.status.length > 0
+ 
+@@ -181,8 +195,6 @@ export function SidebarCustomized(props: {
+     })
+   }
+ 
+-  const sessionRowKey = (server: string, sessionID: string) => `${server}\u0000${sessionID}`
+-
+   const rows = createMemo<Row[]>(() => {
+     const current = props.currentTab
+ 
+@@ -286,7 +298,56 @@ export function SidebarCustomized(props: {
+     return [...openRows, ...sessionRows]
+   })
+ 
+-  const result = createMemo(() => sidebarView(rows(), state()))
++  // The virtual layer rewrites only the presentation copy's project ID, so `sidebarView` buckets by folder while every
++  // session object, tab and native project keeps its real identity.
++  const viewRows = createMemo<Row[]>(() => {
++    const source = rows()
++
++    if (!virtualActive()) return source
++
++    return source.map((row) => {
++      const folderID = virtual.assignment(row.key)
++
++      return { ...row, projectID: folderID && virtual.folder(folderID) ? folderID : undefined }
++    })
++  })
++
++  const result = createMemo(() => {
++    const base = sidebarView(viewRows(), state())
++
++    if (!virtualActive()) return base
++
++    // Groups keep the saved folder order, and an empty folder still renders its header.
++    const byKey = new Map(base.groups.map((group) => [group.key, group]))
++
++    const groups = virtual.folders().map((folder): SidebarGroup<Row> => {
++      const key = `project:${folder.id}`
++      const group = byKey.get(key)
++
++      if (group) return group
++
++      return {
++        key,
++        kind: "project",
++        id: folder.id,
++        server: undefined,
++        collapsed: !!view.collapsed[key],
++        open: 0,
++        rows: [],
++        spansServers: false,
++        children: undefined,
++      }
++    })
++
++    const other = byKey.get("project:other")
++
++    if (other) groups.push(other)
++
++    return { groups }
++  })
++
++  const folderSessionCount = (folderID: string) =>
++    rows().filter((row) => !!row.session && virtual.assignment(row.key) === folderID).length
+ 
+   const groups = createMemo(() => result().groups.flatMap((group) => [group, ...(group.children ?? [])]))
+ 
+@@ -311,7 +372,9 @@ export function SidebarCustomized(props: {
+     global.servers.list().map((conn) => ({ key: ServerConnection.key(conn), label: servers.label(conn) }))
+ 
+   const projectOptions = () =>
+-    [...projectLabels().values()].map((project) => ({ id: project.id, label: displayName(project) }))
++    virtualActive()
++      ? virtual.folders().map((folder) => ({ id: folder.id, label: folder.name }))
++      : [...projectLabels().values()].map((project) => ({ id: project.id, label: displayName(project) }))
+ 
+   const showLabel = (row: Row, group: SidebarGroup<Row> | undefined) => {
+     if (!view.show.serverLabels || !row.conn) return
+@@ -381,6 +444,17 @@ export function SidebarCustomized(props: {
+             label={showLabel(value().row, group())}
+             depth={rowProps.flat ? 0 : depthOf(value().row, rowByKey())}
+             project={avatarOf(value().row, group())}
++            menuItems={
++              virtual.enabled()
++                ? () => (
++                    <VirtualProjectMenu
++                      projects={virtual}
++                      server={ServerConnection.key(value().conn)}
++                      sessionID={value().session.id}
++                    />
++                  )
++                : undefined
++            }
+             onOpen={() => openSession(value().row)}
+           />
+         )}
+@@ -478,8 +552,8 @@ export function SidebarCustomized(props: {
+     { equals: samePlans },
+   )
+ 
+-  const sections = createMemo(() =>
+-    plans().map(
++  const sections = createMemo((): TabStripSection[] => {
++    const list = plans().map(
+       (plan): TabStripSection => ({
+         key: plan.key,
+         tabs: plan.tabs,
+@@ -492,8 +566,22 @@ export function SidebarCustomized(props: {
+             <SessionRowItem rowKey={plan.footer.key} flat />
+           ) : undefined,
+       }),
+-    ),
+-  )
++    )
++
++    // The "Projects" label and its "+" stay above the folder groups, even before the first folder exists.
++    if (grouping() !== "project") return list
++
++    return [
++      {
++        key: "virtual:projects",
++        tabs: [],
++        header: <VirtualProjectsHeader projects={virtual} />,
++        hideAvatars: false,
++        footer: undefined,
++      },
++      ...list,
++    ]
++  })
+ 
+   // Row keys of the sessions that render under each open tab (its subagents).
+   const tabChildren = createMemo(
+@@ -539,6 +627,10 @@ export function SidebarCustomized(props: {
+     return row ? showLabel(row, groupOf(key)) : undefined
+   }
+ 
++  const tabMenu = (tab: SessionTab) => (
++    <VirtualProjectMenu projects={virtual} server={tab.server} sessionID={tab.sessionId} />
++  )
++
+   function GroupHeader(headerProps: { groupKey: string }) {
+ 
+     return (
+@@ -553,6 +645,9 @@ export function SidebarCustomized(props: {
+ 
+     const project = () => (group().kind === "project" ? projectLabels().get(group().id) : undefined)
+ 
++    const folder = () =>
++      group().kind === "project" && isVirtualProjectID(group().id) ? virtual.folder(group().id) : undefined
++
+     const label = () => {
+       if (group().kind === "server") {
+         const conn = connOf(group().id)
+@@ -560,9 +655,16 @@ export function SidebarCustomized(props: {
+         return conn ? servers.label(conn) : group().id
+       }
+ 
+-      const value = project()
++      const value = folder()
++
++      if (value) return value.name
++
++      if (virtualActive() && group().kind === "project" && group().id === "other")
++        return language.t("sidebar.virtual.other")
++
++      const owned = project()
+ 
+-      return value ? displayName(value) : language.t("sidebar.view.other")
++      return owned ? displayName(owned) : language.t("sidebar.view.other")
+     }
+ 
+     // A new session starts in the project on this group's server, or on the current server when it spans several.
+@@ -608,25 +710,43 @@ export function SidebarCustomized(props: {
+           aria-expanded={!group().collapsed}
+           onClick={() => setView("collapsed", group().key, !view.collapsed[group().key])}
+         >
+-          <span class="flex size-4 shrink-0 items-center justify-center">
+-            <Show
+-              when={project()}
+-              fallback={
+-                <Icon
+-                  name={group().kind === "server" ? "server" : "outline-dots"}
+-                  class="text-v2-icon-icon-muted"
+-                />
+-              }
+-            >
+-              {(value) => <ProjectIcon project={value()} />}
++          <span class="flex shrink-0 items-center gap-1">
++            {/* Native disclosure arrow: a folder is the one group the reader creates and collapses, like a tab group. */}
++            <Show when={folder()}>
++              <Icon
++                name="chevron-down"
++                size="small"
++                class="shrink-0 text-v2-icon-icon-muted transition-transform duration-[120ms] ease-out motion-reduce:transition-none"
++                classList={{ "-rotate-90 rtl:rotate-90": group().collapsed }}
++              />
+             </Show>
++            <span class="flex size-4 shrink-0 items-center justify-center">
++              <Show
++                when={folder()}
++                fallback={
++                  <Show
++                    when={project()}
++                    fallback={
++                      <Icon
++                        name={group().kind === "server" ? "server" : "outline-dots"}
++                        class="text-v2-icon-icon-muted"
++                      />
++                    }
++                  >
++                    {(value) => <ProjectIcon project={value()} />}
++                  </Show>
++                }
++              >
++                <Icon name="folder" class="text-v2-icon-icon-muted" />
++              </Show>
++            </span>
+           </span>
+           <span class="min-w-0 flex-1 truncate" dir="auto">
+             {label()}
+           </span>
+         </button>
+         <span class="relative flex size-5 shrink-0 items-center justify-center">
+-          <Show when={group().collapsed && group().open > 0}>
++          <Show when={group().collapsed && group().open > 0 && !folder()}>
+             <span
+               class="text-[11px] leading-[var(--line-height-compact)] text-v2-text-text-faint"
+               classList={{
+@@ -636,6 +756,37 @@ export function SidebarCustomized(props: {
+               {group().open}
+             </span>
+           </Show>
++          <Show when={folder()}>
++            {(value) => (
++              <>
++                <span class="text-[11px] leading-[var(--line-height-compact)] text-v2-text-text-faint group-hover/sidebar-group:invisible group-has-[:focus-visible]/sidebar-group:invisible">
++                  {folderSessionCount(value().id)}
++                </span>
++                <span class="hover-reveal absolute inset-0 flex items-center justify-center group-hover/sidebar-group:opacity-100 focus-within:opacity-100">
++                  <Menu gutter={4} modal={false} placement="bottom-end">
++                    <Menu.Trigger
++                      as={IconButton}
++                      icon={<Icon name="outline-dots" />}
++                      variant="ghost-muted"
++                      size="small"
++                      aria-label={language.t("sidebar.virtual.folderOptions")}
++                    />
++                    <Menu.Portal>
++                      <Menu.Content class="min-w-[180px]">
++                        <Menu.Item onSelect={() => virtual.requestRename(value())}>
++                          {language.t("common.rename")}тАж
++                        </Menu.Item>
++                        <Menu.Separator />
++                        <Menu.Item onSelect={() => virtual.requestDelete(value())}>
++                          {language.t("common.delete")}тАж
++                        </Menu.Item>
++                      </Menu.Content>
++                    </Menu.Portal>
++                  </Menu>
++                </span>
++              </>
++            )}
++          </Show>
+           <Show when={project()}>
+             <span class="hover-reveal absolute inset-0 flex items-center justify-center group-hover/sidebar-group:opacity-100 focus-within:opacity-100">
+               <IconButton
+@@ -697,7 +848,12 @@ export function SidebarCustomized(props: {
+         />
+       </div>
+       <div class="flex min-h-0 flex-1 flex-col pt-1">
+-        {props.children({ sections: sections(), tabFooter, tabLabel })}
++        {props.children({
++          sections: sections(),
++          tabFooter,
++          tabLabel,
++          tabMenu: virtual.enabled() ? tabMenu : undefined,
++        })}
+         <Show when={filterCount() > 0 && !visibleRows().some((row) => !row.active)}>
+           <div class="px-2 py-2 text-12-regular text-v2-text-text-faint">
+             {language.t("sidebar.view.noMatch")}{" "}
+diff --git a/packages/app/src/shell/titlebar/virtual-projects.tsx b/packages/app/src/shell/titlebar/virtual-projects.tsx
+new file mode 100644
+index 0000000..cff7c87
+--- /dev/null
++++ b/packages/app/src/shell/titlebar/virtual-projects.tsx
+@@ -0,0 +1,248 @@
++import { Schema } from "effect"
++import { createSignal, For, type JSX } from "solid-js"
++import { reconcile } from "solid-js/store"
++import { Button } from "@opencode/ui/button"
++import { useDialog } from "@opencode/ui/context/dialog"
++import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
++import { Icon } from "@opencode/ui/icon"
++import { IconButton } from "@opencode/ui/icon-button"
++import { Menu } from "@opencode/ui/menu"
++import { TextInput } from "@opencode/ui/text-input"
++import { uuid } from "@opencode/util/uuid"
++import { useLanguage } from "@/runtime/i18n/language"
++import { Persistence } from "@/runtime/persistence/schema"
++import { Persist, persisted } from "@/runtime/persistence/storage"
++
++const VIRTUAL_PROJECT_PREFIX = "vp:"
++
++// Folder IDs are prefixed with `vp:`, so this sentinel cannot collide with one in the menu's radio group.
++const OTHER_PROJECT = "other"
++
++const Folder = Persistence.struct({
++  id: Schema.String,
++  name: Schema.String,
++})
++
++const VirtualProjectsState = Persistence.struct({
++  folders: Persistence.array(Folder),
++  assignments: Persistence.record(Schema.String),
++})
++
++export type VirtualProject = { id: string; name: string }
++
++/** One session row, on one server. Virtual folders only ever point at a real session. */
++export function sessionRowKey(server: string, sessionID: string) {
++  return `${server}\u0000${sessionID}`
++}
++
++export function isVirtualProjectID(id: string) {
++  return id.startsWith(VIRTUAL_PROJECT_PREFIX)
++}
++
++/** The virtual folder layer: folders, their session assignments and the operations both surfaces share. */
++export function createVirtualProjects() {
++  const language = useLanguage()
++
++  const dialog = useDialog()
++
++  const [state, setState] = persisted(Persist.global("virtual-projects"), VirtualProjectsState, {
++    folders: [],
++    assignments: {},
++  })
++
++  const enabled = () => state.folders.length > 0
++
++  const folders = () => state.folders
++
++  const folder = (id: string) => state.folders.find((item) => item.id === id)
++
++  const assignment = (rowKey: string) => state.assignments[rowKey]
++
++  // A store setter merges an object into the record at its path, so a key left out would stay behind. `reconcile`
++  // replaces the record instead, which is what removing an assignment needs.
++  const setAssignments = (next: Record<string, string>) => setState("assignments", reconcile(next))
++
++  const create = (name: string) =>
++    setState("folders", (items) => [...items, { id: `${VIRTUAL_PROJECT_PREFIX}${uuid()}`, name }])
++
++  const rename = (id: string, name: string) =>
++    setState("folders", (items) => items.map((item) => (item.id === id ? { ...item, name } : item)))
++
++  // Deleting a folder never touches a session: its rows merely lose the assignment and fall back to "No project".
++  const remove = (id: string) => {
++    setState("folders", (items) => items.filter((item) => item.id !== id))
++    setAssignments(Object.fromEntries(Object.entries(state.assignments).filter(([, folderID]) => folderID !== id)))
++  }
++
++  const assign = (rowKey: string, folderID: string | undefined) => {
++    const next = { ...state.assignments }
++
++    if (folderID) next[rowKey] = folderID
++    else delete next[rowKey]
++
++    setAssignments(next)
++  }
++
++  const requestCreate = () =>
++    dialog.show(() => <FolderNameDialog title={language.t("sidebar.virtual.create.title")} onSubmit={create} />)
++
++  const requestRename = (target: VirtualProject) =>
++    dialog.show(() => (
++      <FolderNameDialog
++        title={language.t("sidebar.virtual.rename.title")}
++        initial={target.name}
++        onSubmit={(name) => rename(target.id, name)}
++      />
++    ))
++
++  const requestDelete = (target: VirtualProject) =>
++    dialog.show(() => <DeleteFolderDialog name={target.name} onConfirm={() => remove(target.id)} />)
++
++  return { enabled, folders, folder, assignment, assign, requestCreate, requestRename, requestDelete }
++}
++
++export type VirtualProjects = ReturnType<typeof createVirtualProjects>
++
++/** The "Projects" section label above the folder groups, with the button that creates a folder. */
++export function VirtualProjectsHeader(props: { projects: VirtualProjects }) {
++  const language = useLanguage()
++
++  return (
++    <div
++      data-slot="sidebar-virtual-projects-header"
++      class="group/sidebar-group relative mt-2 flex h-7 min-w-0 shrink-0 items-center gap-1.5 ps-2 pe-1"
++    >
++      <span class="flex size-4 shrink-0 items-center justify-center">
++        <Icon name="folder" class="text-v2-icon-icon-muted" />
++      </span>
++      <span class="min-w-0 flex-1 truncate text-[13px] leading-[var(--line-height-compact)] font-medium text-v2-text-text-muted">
++        {language.t("sidebar.virtual.projects")}
++      </span>
++      <span class="relative flex size-5 shrink-0 items-center justify-center">
++        <IconButton
++          icon={<Icon name="plus" />}
++          variant="ghost-muted"
++          size="small"
++          aria-label={language.t("sidebar.virtual.add")}
++          onClick={() => props.projects.requestCreate()}
++        />
++      </span>
++    </div>
++  )
++}
++
++/** "Move to project": picks a folder, or clears the assignment so the session shows under "No project". */
++export function VirtualProjectMenu(props: { projects: VirtualProjects; server: string; sessionID: string }) {
++  const language = useLanguage()
++
++  const rowKey = sessionRowKey(props.server, props.sessionID)
++
++  // "No project" is a choice in the same radio group, so the menu marks the folder the session is in right now.
++  const current = () => props.projects.assignment(rowKey) ?? OTHER_PROJECT
++
++  return (
++    <Menu.Sub>
++      <Menu.SubTrigger>{language.t("sidebar.virtual.move")}</Menu.SubTrigger>
++      <Menu.Portal>
++        <Menu.SubContent class="w-max min-w-[172px] max-w-[280px]">
++          <Menu.RadioGroup
++            value={current()}
++            onChange={(value) =>
++              props.projects.assign(rowKey, value === OTHER_PROJECT ? undefined : value)
++            }
++          >
++            <For each={props.projects.folders()}>
++              {(folder) => (
++                <Menu.RadioItem value={folder.id}>
++                  <span class="min-w-0 truncate">{folder.name}</span>
++                </Menu.RadioItem>
++              )}
++            </For>
++            <Menu.Separator />
++            <Menu.RadioItem value={OTHER_PROJECT}>{language.t("sidebar.virtual.other")}</Menu.RadioItem>
++          </Menu.RadioGroup>
++        </Menu.SubContent>
++      </Menu.Portal>
++    </Menu.Sub>
++  )
++}
++
++function FolderNameDialog(props: { title: string; initial?: string; onSubmit: (name: string) => void }): JSX.Element {
++  const language = useLanguage()
++
++  const dialog = useDialog()
++
++  const [name, setName] = createSignal(props.initial ?? "")
++
++  const valid = () => name().trim().length > 0
++
++  return (
++    <Dialog fit>
++      <DialogHeader hideClose>
++        <DialogTitleGroup title={props.title} />
++      </DialogHeader>
++      <form
++        class="contents"
++        onSubmit={(event) => {
++          event.preventDefault()
++
++          if (!valid()) return
++          props.onSubmit(name().trim())
++          dialog.close()
++        }}
++      >
++        <DialogBody class="px-4">
++          <TextInput
++            appearance="large"
++            class="!w-full self-stretch"
++            aria-label={language.t("sidebar.virtual.name")}
++            placeholder={language.t("sidebar.virtual.name")}
++            value={name()}
++            autofocus
++            autocomplete="off"
++            onInput={(event) => setName(event.currentTarget.value)}
++          />
++        </DialogBody>
++        <DialogFooter>
++          <Button variant="ghost" onClick={() => dialog.close()}>
++            {language.t("common.cancel")}
++          </Button>
++          <Button type="submit" variant="contrast" disabled={!valid()}>
++            {language.t("common.save")}
++          </Button>
++        </DialogFooter>
++      </form>
++    </Dialog>
++  )
++}
++
++function DeleteFolderDialog(props: { name: string; onConfirm: () => void }): JSX.Element {
++  const language = useLanguage()
++
++  const dialog = useDialog()
++
++  return (
++    <Dialog fit>
++      <DialogHeader hideClose>
++        <DialogTitleGroup
++          title={language.t("sidebar.virtual.delete.title")}
++          description={language.t("sidebar.virtual.delete.description", { name: props.name })}
++        />
++      </DialogHeader>
++      <DialogFooter>
++        <Button variant="ghost" autofocus onClick={() => dialog.close()}>
++          {language.t("common.cancel")}
++        </Button>
++        <Button
++          variant="danger"
++          onClick={() => {
++            dialog.close()
++            props.onConfirm()
++          }}
++        >
++          {language.t("sidebar.virtual.delete.button")}
++        </Button>
++      </DialogFooter>
++    </Dialog>
++  )
++}
+-- 
+2.56.0.windows.3
+
