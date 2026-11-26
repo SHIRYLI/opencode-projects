@@ -42,7 +42,7 @@
 ## Установка
 
 1. Скачайте `opencode-projects-v0.1.0-windows-x64.zip` из
-   [GitHub Releases](../../releases).
+   [GitHub Releases](https://github.com/SHIRYLI/opencode-projects/releases).
 2. Сверьте контрольную сумму архива с опубликованным `SHA256SUMS.txt`.
 3. Распакуйте архив в любую папку.
 4. Полностью закройте OpenCode штатным выходом, без принудительного завершения процессов.
@@ -196,7 +196,7 @@ MIT. Оригинальная лицензия и копирайт OpenCode со
 - Оригинальный проект: <https://github.com/anomalyco/opencode>
 - Тег upstream: <https://github.com/anomalyco/opencode/tree/v2.4.2>
 - Базовый коммит: <https://github.com/anomalyco/opencode/commit/fc31a485317970bcf6be7b431a9830aaef875731>
-- Релизы: <../../releases>
+- Релизы: <https://github.com/SHIRYLI/opencode-projects/releases>
 
 ---
 

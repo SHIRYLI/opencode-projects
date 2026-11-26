@@ -43,7 +43,7 @@ The installer checks the OpenCode version and the SHA-256 of the installed
 ## Installation
 
 1. Download `opencode-projects-v0.1.0-windows-x64.zip` from
-   [GitHub Releases](../../releases).
+   [GitHub Releases](https://github.com/SHIRYLI/opencode-projects/releases).
 2. Verify the archive checksum against the published `SHA256SUMS.txt`.
 3. Extract the archive to any folder.
 4. Close OpenCode completely (normal exit, no forced termination).
@@ -200,7 +200,7 @@ attribution and redistribution notes.
 - Upstream project: <https://github.com/anomalyco/opencode>
 - Upstream tag: <https://github.com/anomalyco/opencode/tree/v2.4.2>
 - Base commit: <https://github.com/anomalyco/opencode/commit/fc31a485317970bcf6be7b431a9830aaef875731>
-- Releases: <../../releases>
+- Releases: <https://github.com/SHIRYLI/opencode-projects/releases>
 
 ---
 
