@@ -1,0 +1,68 @@
+name: Feature request
+description: Propose a change to OpenCode Projects, or to how it is distributed.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OpenCode Projects is a small, single-purpose modification. It does not change
+        OpenCode's database, working directories or session history. Keep proposals inside
+        that boundary. Features that belong to OpenCode itself should be raised upstream.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible today, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest change that solves the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, upstream features or a different design.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Sidebar folders and session assignment
+        - Localization
+        - Installer or rollback
+        - Build and release tooling
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Where should this live?
+      options:
+        - OpenCode Projects
+        - OpenCode Desktop upstream
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility impact
+      description: Does it change the patch, the supported OpenCode version, the installer or stored data?
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I understand that v0.1.0 targets OpenCode Desktop 2.4.2 only.
+          required: true

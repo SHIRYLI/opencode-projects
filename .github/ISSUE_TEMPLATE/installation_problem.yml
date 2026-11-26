@@ -1,0 +1,77 @@
+name: Installation problem
+description: The installer, apply or rollback script failed on a supported setup.
+title: "[Install]: "
+labels:
+  - installation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Installation writes only to `resources\app.asar` and creates a backup. Close OpenCode
+        completely before running any script. Do not disable antivirus or run the scripts as
+        a different user to work around a failure.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where it failed
+      options:
+        - Checking the OpenCode version
+        - Checking the pristine app.asar checksum
+        - Creating or verifying the backup
+        - Closing or detecting running processes
+        - Replacing app.asar
+        - First launch after install
+        - restore.ps1 rollback
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Exact error
+      description: Copy the full console output. Keep file paths if they help; remove user names if you prefer.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: projects_version
+    attributes:
+      label: OpenCode Projects release
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: opencode_version
+    attributes:
+      label: OpenCode Desktop version
+      placeholder: 2.4.2
+    validations:
+      required: true
+  - type: input
+    id: install_path
+    attributes:
+      label: OpenCode installation path
+      placeholder: C:\Users\<user>\AppData\Local\Programs\ai.opencode.desktop
+  - type: input
+    id: powershell
+    attributes:
+      label: PowerShell version
+      description: Output of `$PSVersionTable.PSVersion`.
+      placeholder: 5.1.22621.4249
+  - type: textarea
+    id: state
+    attributes:
+      label: Current installation state
+      description: Does `resources\app.asar.backup-2.4.2-original` exist? Does OpenCode still launch? Include checksums if available.
+      render: text
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: OpenCode was fully closed when the script ran.
+          required: true
+        - label: I did not rename, delete or overwrite the backup manually.
+          required: true
+        - label: I have not attached tokens, API keys or session databases.
+          required: true

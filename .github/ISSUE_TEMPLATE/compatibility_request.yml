@@ -1,0 +1,72 @@
+name: Compatibility request
+description: Ask for support of another OpenCode Desktop version or report a broken patch.
+title: "[Compatibility]: "
+labels:
+  - compatibility
+body:
+  - type: markdown
+    attributes:
+      value: |
+        v0.1.0 supports OpenCode Desktop 2.4.2 only. A new OpenCode release replaces
+        `app.asar`, so the modification disappears after an update. Use this form to
+        report the new version and what changed.
+  - type: input
+    id: opencode_version
+    attributes:
+      label: OpenCode Desktop version
+      description: Exact version, including build metadata if shown.
+      placeholder: 2.4.3
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream release or commit
+      description: Tag, release URL or commit from anomalyco/opencode, if known.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows x64
+        - Windows ARM64
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: projects_version
+    attributes:
+      label: OpenCode Projects release tested
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happens
+      description: Installer refusal, checksum mismatch, patch failure, or interface problem after install.
+    validations:
+      required: true
+  - type: textarea
+    id: patch_check
+    attributes:
+      label: Patch check output
+      description: Optional. Result of `git apply --check` or `git am` against a clean upstream checkout.
+      render: text
+  - type: textarea
+    id: asar
+    attributes:
+      label: app.asar checksum
+      description: Optional. SHA-256 of the new pristine `resources\app.asar` and its size.
+      render: text
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I understand that only 2.4.2 is currently supported.
+          required: true
+        - label: I have not attached tokens, session databases or personal data.
+          required: true

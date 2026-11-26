@@ -1,0 +1,98 @@
+name: Bug report
+description: Report a defect in OpenCode Projects v0.1.0 on a supported setup.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form only for a supported setup: OpenCode Desktop 2.4.2, Windows 10/11 x64,
+        OpenCode Projects v0.1.0. For a different OpenCode version use the compatibility form.
+        Do not include tokens, API keys, session databases or personal data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: A short factual description of the defect.
+      placeholder: The Projects section disappears after...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, starting from a known state.
+      placeholder: |
+        1. Open OpenCode Desktop 2.4.2.
+        2. Switch the sidebar to Customize and group by Project.
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: projects_version
+    attributes:
+      label: OpenCode Projects release
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: opencode_version
+    attributes:
+      label: OpenCode Desktop version
+      description: From the installer check, About dialog or the executable file version.
+      placeholder: 2.4.2
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: Windows 11 24H2, x64
+    validations:
+      required: true
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: How the modification was installed
+      options:
+        - Release installer (install-after-exit.ps1)
+        - Manual apply.ps1
+        - Built from source with scripts/build.ps1
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Installer output, error text or relevant logs. Remove personal paths and secrets.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Drag images here. Crop out personal data.
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I am using OpenCode Desktop 2.4.2 on Windows x64.
+          required: true
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed tokens, API keys, session databases and personal data.
+          required: true
