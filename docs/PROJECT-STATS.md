@@ -5,8 +5,8 @@ below come from GitHub's public interface and are a snapshot, not a dashboard.
 
 ## Baseline — 2026-11-27
 
-Captured after the v0.1.0 release, before the documentation update, at repository HEAD
-`bf2c1b22d1368bd083c61304910eaef3c8a3aab2`.
+Captured during the v0.1.0 post-release audit on 2026-11-27, after the repository
+documentation update.
 
 | Metric | Value | Source |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Captured after the v0.1.0 release, before the documentation update, at repositor
 | Open issues | 0 | Issue tracker |
 | Contributors | 1 (`SHIRYLI`) | Contributors graph |
 | Releases | 1 (`v0.1.0`) | Releases page |
-| ZIP downloads | 3 | `download_count` of `opencode-projects-v0.1.0-windows-x64.zip` |
+| ZIP downloads | 4 | `download_count` of `opencode-projects-v0.1.0-windows-x64.zip` |
 | Checksum downloads | 3 | `download_count` of `SHA256SUMS.txt` |
 | CI or automated tests | None | No workflow files |
 
