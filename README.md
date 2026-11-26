@@ -1,5 +1,11 @@
 # OpenCode Projects
 
+[![Latest release](https://img.shields.io/github/v/release/SHIRYLI/opencode-projects?style=flat-square&label=release&labelColor=111111&color=555555)](https://github.com/SHIRYLI/opencode-projects/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/SHIRYLI/opencode-projects?style=flat-square&label=license&labelColor=111111&color=555555)](LICENSE)
+[![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-555555?style=flat-square&labelColor=111111)](#requirements)
+[![OpenCode 2.4.2](https://img.shields.io/badge/OpenCode-2.4.2-555555?style=flat-square&labelColor=111111)](#compatibility)
+[![Downloads](https://img.shields.io/github/downloads/SHIRYLI/opencode-projects/total?style=flat-square&label=downloads&labelColor=111111&color=555555)](https://github.com/SHIRYLI/opencode-projects/releases)
+
 Virtual project folders for **OpenCode Desktop 2.4.2** on Windows.
 
 Organize sidebar sessions into custom folders without changing real project IDs,
@@ -27,6 +33,9 @@ working directories, the database, or session history.
 Folder assignments are presentation state stored in the desktop persistence store
 (`desktop/drafts.sqlite`, key `virtual-projects`). Real sessions and projects are not
 modified.
+
+**Download:** [v0.1.0 for Windows x64](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.0/opencode-projects-v0.1.0-windows-x64.zip) ·
+[checksums](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.0/SHA256SUMS.txt)
 
 ## Requirements
 
@@ -111,13 +120,26 @@ The script verifies the version and the backup checksum, restores the original
 
 Do not restore a 2.4.2 backup on top of a different OpenCode version.
 
-## Compatibility and limitations
+## Compatibility
 
-- Only **OpenCode Desktop 2.4.2** on **Windows x64** is supported.
+| Modification | OpenCode Desktop | Platform | Status |
+| --- | --- | --- | --- |
+| v0.1.0 | 2.4.2 | Windows 10/11, x64 | Supported |
+| — | any other version | any | Not supported |
+
+The supported upstream base is commit
+[`fc31a48`](https://github.com/anomalyco/opencode/commit/fc31a485317970bcf6be7b431a9830aaef875731).
+The installer checks the OpenCode version and the pristine `app.asar` checksum before
+touching the installation. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for the
+full matrix and verification notes.
+
+## Limitations
+
 - The modification lives in the renderer. OpenCode updates replace `app.asar`, so the
   modified interface disappears after an update.
 - The Projects section requires the **Customize** sidebar mode and **Project** grouping.
 - This is an unofficial interface modification, not an official GUI plugin.
+- It is not affiliated with or endorsed by the OpenCode team.
 - No telemetry, network calls, API keys or user data are added by this project.
 
 ## After an OpenCode update
@@ -166,13 +188,17 @@ The result is written to `dist\` together with `app.asar.sha256` and
 ## Repository layout
 
 ```
+.github/               issue forms and repository automation
 patch/                 upstream patch (git am)
 scripts/               build, install, restore and verification scripts
 src/                   the four modified source files (paths mirror upstream)
-docs/screenshots/      interface screenshots from an isolated test profile
+docs/                  compatibility, updates, reproducibility, statistics, screenshots
 README.md              English documentation
 README.ru.md           Russian documentation
 CHANGELOG.md           release history
+CONTRIBUTING.md        contribution rules
+SECURITY.md            vulnerability reporting
+SUPPORT.md             support routing
 LICENSE                MIT license (upstream and modifications)
 THIRD-PARTY-NOTICES.md upstream attribution
 ```
@@ -188,6 +214,16 @@ together with the installer scripts and license notices.
 | `opencode-projects` v0.1.0 `app.asar` | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
 | `out/main/index.js` (unchanged) | `364565EC521C6087EDC22F110F596653E6DA8DC1F056977EDF44672973B2125A` |
 | `out/preload/index.cjs` (unchanged) | `92E3D5378F4BB9C766FFA918E3F079860D949163BB4443D82DF7AD198660F223` |
+
+## Documentation and support
+
+- [Support](SUPPORT.md) — where to ask questions and what to include.
+- [Contributing](CONTRIBUTING.md) — issue and pull request rules.
+- [Security policy](SECURITY.md) — private vulnerability reporting.
+- [Compatibility matrix](docs/COMPATIBILITY.md) — supported OpenCode versions.
+- [Upstream update policy](docs/UPSTREAM-UPDATES.md) — how new OpenCode releases are handled.
+- [Project statistics](docs/PROJECT-STATS.md) — how the project is measured without telemetry.
+- [Reproducibility](docs/REPRODUCIBILITY.md) — release provenance and rebuild results.
 
 ## License
 

@@ -1,5 +1,11 @@
 # OpenCode Projects
 
+[![Последний релиз](https://img.shields.io/github/v/release/SHIRYLI/opencode-projects?style=flat-square&label=release&labelColor=111111&color=555555)](https://github.com/SHIRYLI/opencode-projects/releases/latest)
+[![Лицензия MIT](https://img.shields.io/github/license/SHIRYLI/opencode-projects?style=flat-square&label=license&labelColor=111111&color=555555)](LICENSE)
+[![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-555555?style=flat-square&labelColor=111111)](#требования)
+[![OpenCode 2.4.2](https://img.shields.io/badge/OpenCode-2.4.2-555555?style=flat-square&labelColor=111111)](#совместимость)
+[![Загрузки](https://img.shields.io/github/downloads/SHIRYLI/opencode-projects/total?style=flat-square&label=downloads&labelColor=111111&color=555555)](https://github.com/SHIRYLI/opencode-projects/releases)
+
 Виртуальные папки сессий для **OpenCode Desktop 2.4.2** на Windows.
 
 Позволяет разложить сессии из боковой панели по собственным папкам, не меняя реальные
@@ -26,6 +32,9 @@
 
 Привязка к папкам — это состояние представления в хранилище рабочего стола
 (`desktop/drafts.sqlite`, ключ `virtual-projects`). Реальные сессии и проекты не меняются.
+
+**Скачать:** [v0.1.0 для Windows x64](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.0/opencode-projects-v0.1.0-windows-x64.zip) ·
+[контрольные суммы](https://github.com/SHIRYLI/opencode-projects/releases/download/v0.1.0/SHA256SUMS.txt)
 
 ## Требования
 
@@ -108,13 +117,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\restore.ps1
 
 Не восстанавливайте backup от 2.4.2 поверх другой версии OpenCode.
 
-## Совместимость и ограничения
+## Совместимость
 
-- Поддерживается только **OpenCode Desktop 2.4.2** на **Windows x64**.
+| Модификация | OpenCode Desktop | Платформа | Статус |
+| --- | --- | --- | --- |
+| v0.1.0 | 2.4.2 | Windows 10/11, x64 | Поддерживается |
+| — | любая другая версия | любая | Не поддерживается |
+
+Поддерживаемая база upstream — коммит
+[`fc31a48`](https://github.com/anomalyco/opencode/commit/fc31a485317970bcf6be7b431a9830aaef875731).
+Установщик проверяет версию OpenCode и контрольную сумму оригинального `app.asar`.
+Полная матрица и порядок проверки — в [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+
+## Ограничения
+
 - Модификация находится в renderer. Обновление OpenCode заменяет `app.asar`, поэтому
   после обновления изменённый интерфейс исчезает.
 - Раздел «Проекты» требует режима **Customize** и группировки **«Проект»**.
 - Это неофициальная модификация интерфейса, а не официальный GUI-плагин.
+- Проект не связан с командой OpenCode и не одобрен ею.
 - Проект не добавляет телеметрию, сетевые вызовы, API-ключи и не собирает данные.
 
 ## После обновления OpenCode
@@ -162,13 +183,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Repo C:
 ## Структура репозитория
 
 ```
+.github/               формы issues
 patch/                 патч для upstream (git am)
 scripts/               сборка, установка, откат и проверка
 src/                   четыре изменённых исходных файла (пути как в upstream)
-docs/screenshots/      скриншоты из изолированного тестового профиля
+docs/                  совместимость, обновления, воспроизводимость, статистика, скриншоты
 README.md              документация на английском
 README.ru.md           документация на русском
 CHANGELOG.md           история релизов
+CONTRIBUTING.md        правила участия
+SECURITY.md            сообщение об уязвимостях
+SUPPORT.md             маршрутизация поддержки
 LICENSE                лицензия MIT (upstream и модификация)
 THIRD-PARTY-NOTICES.md атрибуция upstream
 ```
@@ -184,6 +209,16 @@ THIRD-PARTY-NOTICES.md атрибуция upstream
 | `app.asar` OpenCode Projects v0.1.0 | `1426ABF838FC154BE1FD5A58B5C55A30EA3EF6BBB127C8BDBDCBB82FC7D035F1` |
 | `out/main/index.js` (без изменений) | `364565EC521C6087EDC22F110F596653E6DA8DC1F056977EDF44672973B2125A` |
 | `out/preload/index.cjs` (без изменений) | `92E3D5378F4BB9C766FFA918E3F079860D949163BB4443D82DF7AD198660F223` |
+
+## Документация и поддержка
+
+- [Поддержка](SUPPORT.md) — куда обращаться и какие данные приложить.
+- [Участие в проекте](CONTRIBUTING.md) — правила для issues и pull request.
+- [Политика безопасности](SECURITY.md) — приватное сообщение об уязвимостях.
+- [Матрица совместимости](docs/COMPATIBILITY.md) — поддерживаемые версии OpenCode.
+- [Регламент обновлений](docs/UPSTREAM-UPDATES.md) — работа с новыми релизами OpenCode.
+- [Статистика проекта](docs/PROJECT-STATS.md) — измерения без телеметрии.
+- [Воспроизводимость](docs/REPRODUCIBILITY.md) — происхождение релиза и результаты пересборки.
 
 ## Лицензия
 

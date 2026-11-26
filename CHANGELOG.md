@@ -4,6 +4,28 @@ All notable changes to OpenCode Projects are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Documentation and repository maintenance. The v0.1.0 binary is unchanged.
+
+### Added
+
+- Issue forms for bugs, feature requests, compatibility requests and installation
+  problems.
+- `CONTRIBUTING.md`, `SECURITY.md` and `SUPPORT.md`.
+- Compatibility matrix, upstream update runbook, reproducibility notes and baseline
+  statistics in `docs/`.
+- Monochrome release, license, platform, compatibility and download badges in both
+  READMEs.
+- Direct download links and support/contributing/security links.
+
+### Fixed
+
+- Replaced the v0.1.0 patch with a regenerated version that applies cleanly to
+  OpenCode Desktop 2.4.2. The published patch failed on `ru.ts` because of corrupted
+  Cyrillic context lines. The tag and release assets are unchanged; see
+  [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+
 ## [0.1.0] - 2026-11-27
 
 Initial public release.
