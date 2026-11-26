@@ -1,4 +1,4 @@
-name: Installation problem
+﻿name: Installation problem
 description: The installer, apply or rollback script failed on a supported setup.
 title: "[Install]: "
 labels:
@@ -37,7 +37,7 @@ body:
     id: projects_version
     attributes:
       label: OpenCode Projects release
-      placeholder: v0.1.0
+      placeholder: v0.1.1
     validations:
       required: true
   - type: input

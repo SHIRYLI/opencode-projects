@@ -1,5 +1,5 @@
-name: Bug report
-description: Report a defect in OpenCode Projects v0.1.0 on a supported setup.
+﻿name: Bug report
+description: Report a defect in OpenCode Projects v0.1.1 on a supported setup.
 title: "[Bug]: "
 labels:
   - bug
@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         Use this form only for a supported setup: OpenCode Desktop 2.4.2, Windows 10/11 x64,
-        OpenCode Projects v0.1.0. For a different OpenCode version use the compatibility form.
+        OpenCode Projects v0.1.1. For a different OpenCode version use the compatibility form.
         Do not include tokens, API keys, session databases or personal data.
   - type: textarea
     id: summary
@@ -45,7 +45,7 @@ body:
     id: projects_version
     attributes:
       label: OpenCode Projects release
-      placeholder: v0.1.0
+      placeholder: v0.1.1
     validations:
       required: true
   - type: input
