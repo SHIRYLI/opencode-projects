@@ -30,6 +30,10 @@ working directories, the databases, or session history.
   **No project**.
 - **Open sessions** from a folder row in a new tab; the active session is highlighted.
 - **Collapsible folders** with a persisted state and a per-folder session counter.
+- **Scrollable folders**: an expanded folder shows up to four session rows in its own
+  scroll box and reveals the active session; when several folders are expanded, the
+  Projects section scrolls while its header stays fixed. Folder rows and **No project**
+  show a folder icon.
 - **Missing-session badge** (`!N`) when saved links point to sessions that OpenCode no
   longer reports. Those links are kept and summarized in the folder menu; they are not
   opened or shown as rows.
@@ -236,6 +240,10 @@ The plugin targets Plugin API contract `1.21`, which is the same in the OpenCode
   its hash and asks for approval again.
 - Only root sessions are listed (child/subagent sessions are not shown), matching the
   native sidebar session list.
+- The stock OpenCode sessions/tabs list stays visible below **Projects**: the official
+  Plugin API only adds sidebar sections and cannot hide or collapse OpenCode's own list.
+  Native layout choices that hide the sidebar (such as top tabs) hide the Projects
+  section together with it.
 - Folder order is the creation/import order; folders cannot be reordered and
   drag-and-drop moves sessions, not folders.
 - Missing sessions are counted per folder (`!N`) and summarized in the folder menu,

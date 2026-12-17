@@ -18,6 +18,14 @@ try {
 
 const DRAG_GROUP = "opencode-projects-sessions";
 
+// Sidebar layout: each expanded folder keeps a bounded, independently
+// scrollable session list so one large folder cannot push the remaining
+// folders out of the Projects section. The section body scrolls as a fallback
+// when several folders are expanded at the same time.
+const ROW_H = 28;
+const FOLDER_LIST_MAX_H = ROW_H * 4;
+const BODY_MAX_H = 327;
+
 module.exports = plugin.defineWindow((ctx) => {
     const I18n = ctx.GetService("I18n");
     const Store = ctx.GetService("Store");
@@ -37,6 +45,9 @@ module.exports = plugin.defineWindow((ctx) => {
     const metaStore = Store.Value("meta", {});
 
     let pendingMigrationReport = null;
+    // Bumped when a section expands so its bounded list remounts and reveals
+    // the active session again.
+    const listEpochs = {};
 
     function t(key, args) {
         try {
@@ -158,6 +169,7 @@ module.exports = plugin.defineWindow((ctx) => {
         const isCollapsed = id === lib.UNASSIGNED_KEY ? current[id] !== false : current[id] === true;
         const next = Object.assign({}, current);
         next[id] = !isCollapsed;
+        if (isCollapsed) listEpochs[id] = (listEpochs[id] || 0) + 1;
         collapsedStore.Set(next);
         changed.Fire();
     }
@@ -390,6 +402,53 @@ module.exports = plugin.defineWindow((ctx) => {
     // UI
     // ------------------------------------------------------------------
 
+    function sessionListVersion(sessions) {
+        return sessions
+            .map((session) => {
+                return [
+                    session._key,
+                    session.title || "",
+                    session.updated || 0,
+                    session.version == null ? "" : session.version,
+                    session.busy ? 1 : 0,
+                    session.status || "",
+                    session._key === session._routedKey ? 1 : 0,
+                ].join("\u0001");
+            })
+            .join("\u0002");
+    }
+
+    // A large expanded section shows four rows and scrolls inside its own box,
+    // revealing the active session when there is one.
+    function sessionList(view, key, epoch, sessions) {
+        if (sessions.length <= 4) {
+            const rows = [];
+            for (const session of sessions) rows.push(sessionRow(view, session, 1));
+            return ui.col({ key: key, w: "full", gap: 0 }, rows);
+        }
+        let activeIndex = -1;
+        for (let i = 0; i < sessions.length; i++) {
+            if (sessions[i]._key === sessions[i]._routedKey) {
+                activeIndex = i;
+                break;
+            }
+        }
+        return ui.virtualList({
+            key: epoch ? key + ":" + epoch : key,
+            w: "full",
+            h: FOLDER_LIST_MAX_H,
+            shrink: false,
+            minH: 0,
+            gap: 0,
+            count: sessions.length,
+            estimatedRowHeight: ROW_H,
+            version: sessionListVersion(sessions),
+            rowKey: (index) => rowKey(sessions[index]),
+            renderRow: (index) => sessionRow(view, sessions[index], 1),
+            scrollToIndex: activeIndex >= 0 ? activeIndex : undefined,
+        });
+    }
+
     function folderRow(view, folder) {
         const isCollapsed = folder.collapsed;
         const count = folder.sessions.length;
@@ -404,6 +463,12 @@ module.exports = plugin.defineWindow((ctx) => {
                 variant: "ghost",
                 size: "small",
                 onPress: view.Handler(() => toggleCollapsed(folder.id)),
+            }),
+            ui.icon("folder", {
+                key: "op-pf-icon:" + folder.id,
+                size: 14,
+                color: "icon-weak",
+                shrink: false,
             }),
             ui.text(folder.name, {
                 key: "op-pf-name:" + folder.id,
@@ -456,7 +521,7 @@ module.exports = plugin.defineWindow((ctx) => {
                 direction: "row",
                 px: 4,
                 py: 0,
-                h: 28,
+                h: ROW_H,
                 gap: 4,
                 align: "center",
                 hover: "surface-hover",
@@ -482,9 +547,14 @@ module.exports = plugin.defineWindow((ctx) => {
                     })
                 );
             } else {
-                for (const session of folder.sessions) {
-                    nodes.push(sessionRow(view, session, 1));
-                }
+                nodes.push(
+                    sessionList(
+                        view,
+                        "op-pf-list:" + folder.id,
+                        listEpochs[folder.id] || 0,
+                        folder.sessions
+                    )
+                );
             }
         }
 
@@ -551,7 +621,7 @@ module.exports = plugin.defineWindow((ctx) => {
                 key: "op-sr:" + key,
                 direction: "row",
                 px: 8 + depth * 12,
-                h: 28,
+                h: ROW_H,
                 gap: 6,
                 align: "center",
                 hover: "surface-hover",
@@ -590,6 +660,12 @@ module.exports = plugin.defineWindow((ctx) => {
                 size: "small",
                 onPress: view.Handler(() => toggleCollapsed(lib.UNASSIGNED_KEY)),
             }),
+            ui.icon("folder", {
+                key: "op-pu-icon",
+                size: 14,
+                color: "icon-weak",
+                shrink: false,
+            }),
             ui.text(t("projects.noProject"), {
                 key: "op-pu-name",
                 size: 12,
@@ -614,7 +690,7 @@ module.exports = plugin.defineWindow((ctx) => {
                 direction: "row",
                 px: 4,
                 py: 0,
-                h: 28,
+                h: ROW_H,
                 gap: 4,
                 align: "center",
                 hover: "surface-hover",
@@ -636,9 +712,14 @@ module.exports = plugin.defineWindow((ctx) => {
                     })
                 );
             } else {
-                for (const session of vm.unassigned.sessions) {
-                    nodes.push(sessionRow(view, session, 1));
-                }
+                nodes.push(
+                    sessionList(
+                        view,
+                        "op-pu-list",
+                        listEpochs[lib.UNASSIGNED_KEY] || 0,
+                        vm.unassigned.sessions
+                    )
+                );
             }
         }
 
@@ -749,16 +830,30 @@ module.exports = plugin.defineWindow((ctx) => {
                 body.push(unassignedSection(view, vm));
             }
 
+            // The header stays put; only the folder list scrolls when the
+            // expanded folders together are taller than the sidebar section.
             return ui.col(
                 {
                     key: "op-projects-root",
                     w: "full",
                     gap: 1,
                     maxH: 360,
-                    scrollY: true,
                     pb: 4,
                 },
-                [header].concat(body)
+                [
+                    header,
+                    ui.col(
+                        {
+                            key: "op-projects-body",
+                            w: "full",
+                            gap: 1,
+                            maxH: BODY_MAX_H,
+                            scrollY: true,
+                            minH: 0,
+                        },
+                        body
+                    ),
+                ]
             );
         });
     }

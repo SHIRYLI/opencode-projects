@@ -4,6 +4,18 @@ All notable changes to OpenCode Projects are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **Projects sidebar layout**: the section header stays fixed, the body scrolls when
+  several folders are expanded, and each expanded folder (or **No project**) shows at
+  most four session rows in its own bounded scroll box, so a large folder no longer
+  pushes the remaining folders out of the section.
+- The active session is revealed automatically when a folder is expanded or when the
+  routed session changes, and the bounded list re-reveals it after collapse/expand.
+- Folder rows and **No project** now show a folder icon in the native style.
+
 ## [0.2.0] - 2026-12-18
 
 Complete reimplementation as a standalone plugin for the official OpenCode Desktop
