@@ -188,11 +188,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall.ps1
 | Файл | SHA-256 |
 | --- | --- |
 | `plugin/opencode-projects/init.js` | `9a5fb129a5bf551498cbe89dea579f97c70b63f1b3d890eb7ff76054cfaf566e` |
-| `plugin/opencode-projects/lib.js` | `56e2175689b3ee8f3334c967c94f169a4e1de488fcc7a6bbdd11c9093536371b` |
-| `plugin/opencode-projects/plugin.toml` | `8c925acf227c7c6a8f9672451869262beca9ec1a97b62299d7166dac75348e81` |
-| `plugin/opencode-projects/locales/en.json` | `ab09f134e0c99c2f5e0c65262a2a4cef6bc9611fea436aa21a727b5351357fd5` |
-| `plugin/opencode-projects/locales/ru.json` | `50e92d85f690536648f3cd83d7e68f7a5f97e8b11995c9d03b58aa3d90f87cdc` |
-| `plugin/opencode-projects/legacy-data.js` (пустая заготовка) | `4da540769b2a39f5f473b4431f0658fee585f6d99949dca27f4ccf554a2e3558` |
+| `plugin/opencode-projects/lib.js` | `7a08da5077d7755741fcb1776c2190c14e6241bbb1e74297ca0fc94660738d91` |
+| `plugin/opencode-projects/plugin.toml` | `71e843437e479d5dfaebbd5a6591da20b1d5197745edfac9ec31cee13bcdee15` |
+| `plugin/opencode-projects/locales/en.json` | `dbcef090404dd7e6dd7bc8f738ae7ab00efad062e83f572902878b63c04c54ac` |
+| `plugin/opencode-projects/locales/ru.json` | `2a081e6518659b9d6829a31a21b3c8961e7d18f01afa429eba66e0858d9f1f5d` |
+| `plugin/opencode-projects/legacy-data.js` (пустая заготовка) | `40b0528f1e0f5523e8adf551bd3678531f205c40c008197a1450204f8fad5e08` |
 
 ## Проверка и покрытие тестами
 
