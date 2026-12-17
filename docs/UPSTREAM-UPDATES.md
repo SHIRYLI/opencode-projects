@@ -1,29 +1,33 @@
 # Upstream update policy
 
-OpenCode Projects is tied to one OpenCode Desktop build. This document defines how a new
-upstream release is evaluated and how a compatible project release is produced.
+OpenCode Projects v0.2.0 is a plugin for the official OpenCode Desktop plugin API. It is
+tied to a Plugin API **contract version**, not to a patched application binary. This
+document defines how a new upstream OpenCode Desktop release is evaluated and how a
+compatible project release is produced.
 
-Supported base: **OpenCode Desktop 2.4.2**, upstream commit
-[`fc31a48`](https://github.com/anomalyco/opencode/commit/fc31a485317970bcf6be7b431a9830aaef875731).
+Supported base: **OpenCode Desktop 2.6.x**, Plugin API contract **`1.21`** (tested on
+2.6.1; the 2.6.3 plugin spec still declares contract `1.21`).
 
 ## Principles
 
 1. Published tags and release assets are immutable. A new upstream version gets a new
    project version and a new release.
-2. A version is supported only after the patch, build, install, persistence and rollback
-   checks pass. Detection of a new upstream tag is not support.
-3. If the patch cannot be maintained safely, the project says so. It does not ship a
-   downgraded or partially working build under an old version number.
-4. Session data, working directories and the OpenCode database are never migrated or
-   rewritten by this project.
+2. A version is supported only after the contract check, unit tests, headless UI
+   checks, isolated-profile persistence and rollback checks pass. Detection of a new
+   upstream tag is not support.
+3. If the plugin API changes in a way that cannot be supported safely, the project
+   says so. It does not ship a partially working build under an old version number.
+4. OpenCode's installation, databases, session history and working directories are
+   never modified by this project. Upstream releases do not need to be patched.
+5. The plugin asks for no capabilities. Prefer keeping it that way; if a host change
+   appears to require a privileged capability, treat it as a design change and review
+   it before requesting anything.
 
 ## Detecting a Desktop release
 
 The upstream repository is [anomalyco/opencode](https://github.com/anomalyco/opencode).
-Its `/releases/latest` endpoint currently points at the CLI release line
-(`v1.x`), **not** at OpenCode Desktop. Do not use it to detect Desktop updates.
-
-Desktop releases use `v2.*` tags. Check tags and release assets directly:
+Its `/releases/latest` endpoint may point at the CLI release line (`v1.x`) rather than
+at OpenCode Desktop. Check tags and release assets directly:
 
 ```powershell
 git ls-remote --tags --refs https://github.com/anomalyco/opencode.git "v2.*"
@@ -33,9 +37,34 @@ Also review:
 
 - <https://github.com/anomalyco/opencode/releases>
 - <https://github.com/anomalyco/opencode/tags>
-- the Desktop package and renderer changes between the current and new tag.
+- changes in the plugin host, plugin spec and plugin services between the current and
+  new tag.
 
-## Triage
+## Checking the plugin contract
+
+Inspect at minimum:
+
+- `packages/desktop/crates/opencode-plugin-spec/docs/api.md` (versioning and contract
+  notes);
+- `packages/desktop/crates/opencode-plugin-spec/docs/writing-a-plugin.md` (manifest,
+  install and trust rules);
+- `packages/desktop/crates/opencode-plugin-spec/src/generated/*` (typed host spec);
+- the plugin host implementation under `packages/desktop/apps/desktop/src/plugin_host/`
+  for Store persistence, trust hashing and slot behaviour;
+- the built-in plugins under `packages/desktop/apps/desktop/plugins/` for examples of
+  current API usage.
+
+Check specifically:
+
+| Area used by the plugin | What must stay compatible |
+| --- | --- |
+| Manifest | `contract` value accepted, `entry`, `[[stores]]` declarations, empty capabilities |
+| Slot | `sidebar.section` slot registration (`ctx.AddSlot`) and render props/view helpers |
+| Store | `Store.Value(name, default)` read/write/version semantics, persistence location |
+| Sessions / Tabs | `Sessions.List`, `Sessions.Routed`, `Sessions.RoutedChanged`, `Sessions.Changed`, `Tabs.Open`, `Tabs.Changed` |
+| Host UI | `Menu.OpenAsync`, `Dialog.PromptAsync`, `Dialog.ConfirmAsync`, `Toast.Success`, `ui.*` primitives, `ui.dragItem`, `ui.dropZone` |
+| Localization | `I18n.T`, `I18n.Locale`, `I18n.Changed`, `locales/<lang>.json` loading |
+| Trust | Installed plugins under `<data>/plugins/<id>/` ask for approval; file SHA-256 invalidates approval |
 
 Record in the tracking issue:
 
@@ -43,115 +72,87 @@ Record in the tracking issue:
 | --- | --- |
 | Upstream tag and commit | |
 | Release date | |
-| Installer format and default path | |
-| Pristine `app.asar` SHA-256 and size | |
-| `app.asar.unpacked` file count | |
-| Renderer changes in touched areas | |
-| Patch applies cleanly | yes / no |
+| Plugin API contract in the new build | |
+| Manifest / trust / Store changes | |
+| Slot, UI or service signature changes | |
 | Decision | support / defer / decline |
 
-Inspect at minimum:
+## Handling a contract change
 
-- `packages/app/src/shell/titlebar/sidebar-customized.tsx`
-- `packages/app/src/shell/titlebar/virtual-projects.tsx`
-- `packages/app/src/runtime/i18n/en.ts`
-- `packages/app/src/runtime/i18n/ru.ts`
-- sidebar grouping, context menus and persistence APIs used by the patch.
+The plugin manifest declares `contract = "1.21"`. Any `1.x` host compatible with
+contract 1.21 runs it; a newer contract may or may not keep the same behaviour.
 
-## Reproducing and refreshing the patch
+If the new OpenCode Desktop still accepts contract `1.21` and all checks pass, bump the
+verified OpenCode version in the docs and release notes without changing the plugin
+code.
 
-```powershell
-git clone https://github.com/anomalyco/opencode.git upstream
-git -C upstream checkout <new-desktop-tag>
-git -C upstream am .\patch\0001-feat-app-add-virtual-project-folders-to-the-sidebar.patch
-```
+If the contract changed:
 
-If `git am` fails:
+1. Decide whether the change is additive or breaking for the APIs listed above.
+2. If compatible, update `contract` in `plugin/opencode-projects/plugin.toml` (and the
+   manifest version) and re-run the full test matrix.
+3. If breaking, adapt `init.js` / `lib.js` to the new public API, keeping the same
+   Store keys (`folders`, `assignments`, `collapsed`, `meta`) so existing users keep
+   their data.
+4. Never work around a removed API by patching OpenCode files or reading/writing
+   OpenCode's internal tables directly.
 
-1. Abort with `git am --abort`.
-2. Port the four files by hand against the new tag, preserving upstream formatting and
-   both locales.
-3. Commit with the existing subject
-   `feat(app): add virtual project folders to the sidebar`.
-4. Export with `git format-patch -1 --stdout`.
-5. Verify from scratch: a clean checkout of the tag must apply the new patch with
-   `git am` and produce the intended files.
-6. Check for mojibake in Cyrillic context lines. The v0.1.0 patch shipped with corrupted
-   `ru.ts` context and did not apply; see [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+## Testing
 
-## Build
+Run on an isolated Windows profile or `RUNE_DIRS_ROOT`, never on the working profile:
 
-The build expects a **pristine** installation of the new version. Never build from the
-user's modified installation.
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 `
-  -Repo <patched-upstream-checkout> `
-  -InstallDir <pristine-install-of-new-version> `
-  -OutDir .\dist
-```
-
-Before running it, update the constants that pin the supported payload. They appear in
-the scripts with these names:
-
-| Constant | Files |
-| --- | --- |
-| `$supportedVersion` | `build.ps1`, `apply.ps1`, `restore.ps1`, `install-after-exit.ps1` |
-| `$originalAsarSha256`, `$originalAsarSize` | `build.ps1`, `apply.ps1`, `restore.ps1` |
-| `$originalSha256` | `install-after-exit.ps1` |
-| `$expectedArtifactSha256` | `install-after-exit.ps1` |
-| `$backupName` | `apply.ps1`, `restore.ps1`, `install-after-exit.ps1` |
-| user-facing `2.4.2` strings | all four scripts, README, docs |
-
-Then:
-
-1. Run the build and record the artifact SHA-256, size and manifest.
-2. Run `scripts/verify.mjs`; differences outside `out/renderer` must be zero.
-3. Confirm `out/main`, `out/preload` and all unpacked native files are unchanged.
-4. Compare the rebuilt renderer with the previous release. Executable files must match
-   except for the intended patch; source maps may differ in asset placeholder IDs.
-
-## Test matrix
-
-Test on an isolated Windows profile or VM, not on a working installation:
-
-- install with `install-after-exit.ps1` and with `apply.ps1`;
-- launch, switch to Customize + Project grouping, create/rename/delete a folder;
-- move the active session and a background session, restart, confirm persistence;
-- switch English/Russian;
-- roll back with `restore.ps1` and confirm the stock interface returns;
-- confirm the installer refuses: wrong version, modified `app.asar`, missing backup,
-  running OpenCode, wrong artifact checksum;
-- confirm no writes outside `resources\app.asar`, the backup and the documented
-  `virtual-projects` persistence key.
+1. `node --test tests/`
+2. `node scripts/verify.mjs`
+3. Headless fixture with `--plugin-dir plugin/opencode-projects --tab-layout vertical
+   --fixture <synthetic fixture> --language ru` and `--language en`; check folders,
+   counters, menus, dialogs, opening a session tab and the migration toast.
+4. Interactive flows with `--script`: create/rename/delete folder, move a session to a
+   folder and to a new folder, expand "No project".
+5. Persistence: `--live --harness-writes` (or an installed plugin) against an isolated
+   `RUNE_DIRS_ROOT`; restart and confirm folders, assignments and collapse state persist
+   and the import toast does not repeat.
+6. Installed-plugin trust flow: copy the plugin into `<data>/plugins/opencode-projects`,
+   confirm the approval prompt lists no capabilities and the file hashes match
+   `scripts\install.ps1` output; change a file and confirm approval is requested again.
+7. Installer/uninstaller: backup, install, restore, uninstall on a temporary data
+   folder; confirm no writes to OpenCode's databases or the source profile.
+8. Upgrade from a v0.1.x-shaped database copy: missing sessions stay as dangling links
+   and `sidecar` keys normalize to `local`.
 
 ## Release
 
-1. Choose the version: minor for new upstream support, patch for a fix that keeps the
-   same base.
-2. Update `CHANGELOG.md`, both READMEs, `docs/COMPATIBILITY.md` and
-   `docs/PROJECT-STATS.md`.
-3. Build the ZIP with a top-level folder containing `dist/`, `scripts/`, `patch/`,
-   `docs/` and the license/notice files. Starting with v0.1.1 this is automated by
-   `scripts/package-release.ps1`, which also writes the internal checksum manifest.
-4. Generate the release `SHA256SUMS.txt` over the ZIP and the key artifacts.
-5. Create a new tag and GitHub release. Attach the ZIP and checksum file. Never replace
-   the previous release's assets.
-6. Verify the rendered README, badge links, download links and checksums after publishing.
-7. Record the new baseline statistics.
+1. Choose the version: minor for a new host contract or user-facing features, patch for
+   fixes that keep the same contract.
+2. Update `plugin/opencode-projects/plugin.toml`, `CHANGELOG.md`, both READMEs,
+   `docs/COMPATIBILITY.md`, `docs/UPSTREAM-UPDATES.md` and `docs/PROJECT-STATS.md`.
+3. Package with:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package-release.ps1
+   ```
+
+   This runs verification, builds `release\opencode-projects-v<version>.zip` with a
+   top-level folder, writes the inner `SHA256SUMS.txt` and the outer `SHA256SUMS.txt`
+   containing the archive hash and every extracted file hash.
+4. Create a new tag and GitHub release. Attach the ZIP and `SHA256SUMS.txt`. Never
+   replace a previous release's assets.
+5. Verify the rendered README, badge links, download links and checksums after
+   publishing.
+6. Record the new baseline in `docs/PROJECT-STATS.md`.
 
 ## Rollback and incidents
 
 - A bad project release is superseded by a new patch release. The old release stays
   available but is marked as not recommended in the release notes.
-- Users roll back with `restore.ps1` only while the matching backup and OpenCode version
-  are present. After an OpenCode update, reinstall OpenCode Desktop or restore from the
-  official installer instead.
-- If an upstream update makes the patch unsafe, publish a compatibility notice and do
-  not attach a build for that version.
+- Users roll back with `scripts\uninstall.ps1` (which keeps a copy outside `plugins\`)
+  or restore a backup with `-RestoreBackup <path>`. OpenCode itself is untouched.
+- If an upstream contract change makes the plugin unsafe, publish a compatibility
+  notice and do not attach a plugin release for that version.
+- Existing folders and assignments stay in OpenCode's plugin-scoped Store; an
+  incompatible plugin version does not delete them.
 
 ## Schedule
 
-There is no automatic updater and no telemetry. Upstream tags are checked manually,
-typically weekly and before any announcement. A compatibility issue from a user is the
-signal to run this procedure sooner.
+There is no automatic updater and no telemetry. Upstream tags and plugin contract notes
+are checked manually, typically weekly and before any announcement. A compatibility
+issue from a user is the signal to run this procedure sooner.

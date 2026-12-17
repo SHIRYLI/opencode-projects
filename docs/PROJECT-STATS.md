@@ -1,12 +1,27 @@
 # Project statistics
 
-OpenCode Projects has no telemetry, analytics, accounts or network calls. All numbers
-below come from GitHub's public interface and are a snapshot, not a dashboard.
+OpenCode Projects has no telemetry, analytics, accounts or network calls. All public
+numbers below come from GitHub's public interface and are a snapshot, not a dashboard.
 
-## Baseline — 2026-11-27
+## v0.2.0 status — 2026-12-18
+
+v0.2.0 is prepared as a plugin for OpenCode Desktop 2.6.x (Plugin API contract `1.21`).
+No public release metrics exist for it yet; refresh the baseline after publishing using
+the procedure below. Internal, non-telemetry quality counts from the repository itself:
+
+| Metric | Value | Source |
+| --- | --- | --- |
+| Unit tests | 13 passing | `node --test tests/` |
+| Verification checks | 7 passing | `node scripts/verify.mjs` |
+| Telemetry, network calls or accounts | 0 | Source review |
+| Plugin capabilities requested | none | `plugin/opencode-projects/plugin.toml` |
+| CI or automated workflows | None | No workflow files |
+
+## Baseline — 2026-11-27 (v0.1.x)
 
 Captured during the v0.1.0 post-release audit on 2026-11-27, after the repository
-documentation update.
+documentation update. This is historical; v0.1.x is archived under `legacy/v0.1/` and
+superseded by v0.2.0.
 
 | Metric | Value | Source |
 | --- | --- | --- |
@@ -64,6 +79,6 @@ across releases as if they were users.
 
 ## Why no badges for stars or downloads
 
-The README uses static release, license, platform and compatibility badges. Live
-popularity badges are intentionally omitted: at this scale they add visual noise and
-reward vanity metrics. Download counts remain available on the release page.
+The README uses static release, license, platform, compatibility and total-download
+badges. Live popularity badges are intentionally omitted: at this scale they add visual
+noise and reward vanity metrics. Download counts remain available on the release page.

@@ -4,6 +4,68 @@ All notable changes to OpenCode Projects are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-18
+
+Complete reimplementation as a standalone plugin for the official OpenCode Desktop
+Plugin API (contract `1.21`), replacing the patched `app.asar` of v0.1.x.
+
+### Added
+
+- Plugin `opencode-projects` with a `sidebar.section` contribution: a dedicated
+  **Projects** section in the sidebar next to the untouched native session list.
+- Folder creation, renaming and deletion through host menus and dialogs; deleting a
+  folder returns its sessions to **No project** without deleting sessions.
+- Session menu (**Move to** folder / **No project** / **New folder…**) and
+  drag-and-drop onto folders or **No project**.
+- Opening a session from a folder row in a tab; active session highlight.
+- Collapsible folders with persisted state, per-folder counters and a `!N` badge for
+  saved links to sessions missing from OpenCode.
+- Plugin-scoped Store (`folders`, `assignments`, `collapsed`, `meta`); no capabilities
+  requested, no network calls, no telemetry.
+- Read-only migration `scripts/migrate-v0.1.mjs`, which copies the old desktop and
+  server databases to a temporary folder, normalizes legacy `sidecar` keys to `local`,
+  keeps missing sessions as dangling links and generates `legacy-data.js` only in the
+  installed copy. One-time idempotent import with a toast summary.
+- Installer `scripts/install.ps1`: channel/data-folder selection, backup of an existing
+  installation, automatic import when a v0.1.x profile exists, transactional rollback
+  on failure, SHA-256 report and `install-state.json`; never terminates processes and
+  never writes to OpenCode's databases.
+- `scripts/uninstall.ps1`: moves the plugin out of `plugins\` into a backup folder,
+  supports `-RestoreBackup` and `-Purge`; Store data in OpenCode is left untouched.
+- `scripts/verify.mjs`: manifest/layout, syntax, locale parity, synthetic migration
+  smoke test, empty-stub check, repository hygiene scan and unit tests.
+- `scripts/package-release.ps1`: release ZIP with top-level folder plus inner and outer
+  `SHA256SUMS.txt`.
+- Unit tests in `tests/lib.test.mjs` (`node --test tests/`, 13 tests).
+- Documentation for compatibility, migration from v0.1.x, upstream update policy,
+  reproducibility and project statistics.
+
+### Changed
+
+- Installation is now copying a plugin folder under `<data>/plugins/opencode-projects/`
+  and approving it in OpenCode; approval is tied to the SHA-256 of the plugin files.
+- Project state lives in the plugin's own Store instead of `drafts.sqlite`
+  (`virtual-projects` / `sidebar.view` keys).
+- Supported target is OpenCode Desktop 2.6.x with Plugin API contract `1.21` (tested on
+  2.6.1; contract `1.21` also confirmed in 2.6.3) instead of OpenCode Desktop 2.4.2.
+- Localization moved to `plugin/opencode-projects/locales/en.json` and `ru.json`
+  (29 keys).
+- Old v0.1.x patch, source snapshot, scripts and screenshots moved to `legacy/v0.1/`
+  for history only.
+
+### Removed
+
+- The `app.asar` patch build pipeline and asar replacement scripts from the active
+  tooling (`scripts/apply.ps1`, `build.ps1`, `install-after-exit.ps1`, `restore.ps1`,
+  `package-release.ps1`, `verify.mjs`); archived under `legacy/v0.1/scripts/`.
+
+### Compatibility
+
+- OpenCode Desktop 2.6.x with Plugin API contract `1.21`.
+- Windows 10/11 x64 for the installer scripts; plugin is portable CommonJS.
+- Upgrading from v0.1.x requires an official OpenCode Desktop 2.6.x installation; the
+  old 2.4.2 patched `app.asar` must not be carried over.
+
 ## [0.1.1] - 2026-11-27
 
 Maintenance release. The packaged `app.asar` is byte-identical to v0.1.0; a working

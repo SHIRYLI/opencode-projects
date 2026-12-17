@@ -1,5 +1,5 @@
 ﻿name: Installation problem
-description: The installer, apply or rollback script failed on a supported setup.
+description: The installer, plugin approval, import, uninstall or restore failed on a supported setup.
 title: "[Install]: "
 labels:
   - installation
@@ -7,21 +7,24 @@ body:
   - type: markdown
     attributes:
       value: |
-        Installation writes only to `resources\app.asar` and creates a backup. Close OpenCode
-        completely before running any script. Do not disable antivirus or run the scripts as
-        a different user to work around a failure.
+        v0.2.0 is a plugin. `scripts\install.ps1` copies the plugin folder into
+        `%APPDATA%\rune-opencode.stable\plugins\opencode-projects` (or the beta/dev profile),
+        optionally imports v0.1.x folders from read-only database copies, and never modifies
+        OpenCode itself. Close OpenCode normally before installing; the script never
+        terminates processes. Do not attach tokens, API keys, session databases or the
+        generated `legacy-data.js`.
   - type: dropdown
     id: stage
     attributes:
       label: Where it failed
       options:
-        - Checking the OpenCode version
-        - Checking the pristine app.asar checksum
-        - Creating or verifying the backup
-        - Closing or detecting running processes
-        - Replacing app.asar
-        - First launch after install
-        - restore.ps1 rollback
+        - Checking for running OpenCode processes
+        - Validating the plugin source
+        - Copying the plugin into the data folder
+        - Importing v0.1.x folders (migrate-v0.1.mjs)
+        - Plugin approval prompt in OpenCode
+        - Plugin listed but section not shown
+        - uninstall.ps1 or restore backup
         - Other
     validations:
       required: true
@@ -29,7 +32,7 @@ body:
     id: error
     attributes:
       label: Exact error
-      description: Copy the full console output. Keep file paths if they help; remove user names if you prefer.
+      description: Copy the full console output. Replace your user name with <user> if you prefer.
       render: text
     validations:
       required: true
@@ -37,41 +40,47 @@ body:
     id: projects_version
     attributes:
       label: OpenCode Projects release
-      placeholder: v0.1.1
+      placeholder: v0.2.0
     validations:
       required: true
   - type: input
     id: opencode_version
     attributes:
       label: OpenCode Desktop version
-      placeholder: 2.4.2
+      placeholder: 2.6.3
     validations:
       required: true
   - type: input
-    id: install_path
+    id: data_dir
     attributes:
-      label: OpenCode installation path
-      placeholder: C:\Users\<user>\AppData\Local\Programs\ai.opencode.desktop
+      label: OpenCode data folder or channel
+      placeholder: stable (%APPDATA%\rune-opencode.stable)
   - type: input
     id: powershell
     attributes:
       label: PowerShell version
       description: Output of `$PSVersionTable.PSVersion`.
       placeholder: 5.1.22621.4249
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version (only if the v0.1.x import ran)
+      description: Output of `node --version`; the import needs Node.js 22.5 or newer.
+      placeholder: v22.12.0
   - type: textarea
     id: state
     attributes:
       label: Current installation state
-      description: Does `resources\app.asar.backup-2.4.2-original` exist? Does OpenCode still launch? Include checksums if available.
+      description: Does the plugin folder exist under plugins? Is there a backup under plugin-backups? Did the import toast appear?
       render: text
   - type: checkboxes
     id: confirmations
     attributes:
       label: Confirmations
       options:
-        - label: OpenCode was fully closed when the script ran.
+        - label: OpenCode was closed normally, not patched, when the script ran.
           required: true
-        - label: I did not rename, delete or overwrite the backup manually.
+        - label: I did not manually edit OpenCode's databases or the generated legacy-data.js.
           required: true
-        - label: I have not attached tokens, API keys or session databases.
+        - label: I have not attached tokens, API keys, session databases or personal data.
           required: true

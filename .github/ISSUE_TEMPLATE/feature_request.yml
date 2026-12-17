@@ -7,9 +7,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        OpenCode Projects is a small, single-purpose modification. It does not change
-        OpenCode's database, working directories or session history. Keep proposals inside
-        that boundary. Features that belong to OpenCode itself should be raised upstream.
+        OpenCode Projects is a small, single-purpose plugin for the official OpenCode Desktop
+        plugin API. It requests no capabilities and does not change OpenCode's database tables,
+        working directories or session history. Keep proposals inside that boundary. Features
+        that belong to OpenCode itself should be raised upstream.
   - type: textarea
     id: problem
     attributes:
@@ -36,8 +37,9 @@ body:
       options:
         - Sidebar folders and session assignment
         - Localization
-        - Installer or rollback
-        - Build and release tooling
+        - Installer, uninstall or rollback
+        - Migration from v0.1.x
+        - Verification and release tooling
         - Documentation
         - Other
     validations:
@@ -56,7 +58,7 @@ body:
     id: compatibility
     attributes:
       label: Compatibility impact
-      description: Does it change the patch, the supported OpenCode version, the installer or stored data?
+      description: Does it change the plugin contract, the supported OpenCode version, the installer or stored data?
   - type: checkboxes
     id: confirmations
     attributes:
@@ -64,5 +66,5 @@ body:
       options:
         - label: I searched existing issues and did not find a duplicate.
           required: true
-        - label: I understand that v0.1.1 targets OpenCode Desktop 2.4.2 only.
+        - label: I understand that v0.2.0 targets OpenCode Desktop 2.6.x with Plugin API contract 1.21.
           required: true

@@ -1,5 +1,5 @@
 ﻿name: Bug report
-description: Report a defect in OpenCode Projects v0.1.1 on a supported setup.
+description: Report a defect in OpenCode Projects v0.2.0 on a supported setup.
 title: "[Bug]: "
 labels:
   - bug
@@ -7,9 +7,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form only for a supported setup: OpenCode Desktop 2.4.2, Windows 10/11 x64,
-        OpenCode Projects v0.1.1. For a different OpenCode version use the compatibility form.
-        Do not include tokens, API keys, session databases or personal data.
+        Use this form only for a supported setup: OpenCode Desktop 2.6.x (Plugin API contract
+        1.21), Windows 10/11 x64, OpenCode Projects v0.2.0. For a different OpenCode version
+        use the compatibility form. Do not include tokens, API keys, session databases,
+        generated `legacy-data.js` or personal data.
   - type: textarea
     id: summary
     attributes:
@@ -24,8 +25,8 @@ body:
       label: Steps to reproduce
       description: Exact steps, starting from a known state.
       placeholder: |
-        1. Open OpenCode Desktop 2.4.2.
-        2. Switch the sidebar to Customize and group by Project.
+        1. Start OpenCode Desktop 2.6.x with the plugin enabled.
+        2. Create a folder, move a session into it...
         3. ...
     validations:
       required: true
@@ -45,17 +46,23 @@ body:
     id: projects_version
     attributes:
       label: OpenCode Projects release
-      placeholder: v0.1.1
+      placeholder: v0.2.0
     validations:
       required: true
   - type: input
     id: opencode_version
     attributes:
       label: OpenCode Desktop version
-      description: From the installer check, About dialog or the executable file version.
-      placeholder: 2.4.2
+      description: From the About dialog, Settings or the executable file version.
+      placeholder: 2.6.3
     validations:
       required: true
+  - type: input
+    id: plugin_contract
+    attributes:
+      label: Plugin API contract
+      description: Shown in Settings → Extensions → Plugins or by `--plugin-index`.
+      placeholder: "1.21"
   - type: input
     id: windows
     attributes:
@@ -66,11 +73,11 @@ body:
   - type: dropdown
     id: install_method
     attributes:
-      label: How the modification was installed
+      label: How the plugin was installed
       options:
-        - Release installer (install-after-exit.ps1)
-        - Manual apply.ps1
-        - Built from source with scripts/build.ps1
+        - Release installer (scripts/install.ps1)
+        - Manual copy into the data folder plugins directory
+        - Launch with --plugin-dir
         - Other
     validations:
       required: true
@@ -78,21 +85,21 @@ body:
     id: diagnostics
     attributes:
       label: Diagnostics
-      description: Installer output, error text or relevant logs. Remove personal paths and secrets.
+      description: Console output, error text or relevant UI state. Remove personal paths, folder names and secrets.
       render: text
   - type: textarea
     id: screenshots
     attributes:
       label: Screenshots
-      description: Optional. Drag images here. Crop out personal data.
+      description: Optional. Drag images here. Crop out personal folder names and sessions.
   - type: checkboxes
     id: confirmations
     attributes:
       label: Confirmations
       options:
-        - label: I am using OpenCode Desktop 2.4.2 on Windows x64.
+        - label: I am using OpenCode Desktop 2.6.x with Plugin API contract 1.21.
           required: true
         - label: I searched existing issues and did not find a duplicate.
           required: true
-        - label: I removed tokens, API keys, session databases and personal data.
+        - label: I removed tokens, API keys, session databases, legacy-data.js and personal data.
           required: true

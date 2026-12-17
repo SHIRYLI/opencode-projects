@@ -5,4 +5,4 @@ contact_links:
     about: Read this first to pick the right template and include the right details.
   - name: Security policy
     url: https://github.com/SHIRYLI/opencode-projects/blob/main/SECURITY.md
-    about: Report installer or packaging vulnerabilities privately. Do not open a public issue.
+    about: Report plugin, installer or packaging vulnerabilities privately. Do not open a public issue.

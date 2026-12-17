@@ -1,0 +1,19 @@
+#:schema ../plugin.schema.json
+id = "opencode-projects"
+name = "OpenCode Projects"
+version = "0.2.0"
+contract = "1.21"
+description = "Virtual project folders for sidebar sessions"
+entry = "init.js"
+
+[[stores]]
+name = "folders"
+
+[[stores]]
+name = "assignments"
+
+[[stores]]
+name = "collapsed"
+
+[[stores]]
+name = "meta"

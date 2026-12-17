@@ -1,5 +1,5 @@
 ﻿name: Compatibility request
-description: Ask for support of another OpenCode Desktop version or report a broken patch.
+description: Ask for support of another OpenCode Desktop version or report a plugin contract change.
 title: "[Compatibility]: "
 labels:
   - compatibility
@@ -7,17 +7,24 @@ body:
   - type: markdown
     attributes:
       value: |
-        v0.1.1 supports OpenCode Desktop 2.4.2 only. A new OpenCode release replaces
-        `app.asar`, so the modification disappears after an update. Use this form to
-        report the new version and what changed.
+        v0.2.0 targets OpenCode Desktop 2.6.x with Plugin API contract 1.21. OpenCode is not
+        patched; the plugin is loaded from the data folder's `plugins` directory. Use this form
+        to report a new OpenCode Desktop version, its plugin contract, and what changed.
+        Do not include tokens, API keys, session databases, legacy-data.js or personal data.
   - type: input
     id: opencode_version
     attributes:
       label: OpenCode Desktop version
       description: Exact version, including build metadata if shown.
-      placeholder: 2.4.3
+      placeholder: 2.6.4
     validations:
       required: true
+  - type: input
+    id: plugin_contract
+    attributes:
+      label: Plugin API contract in this build
+      description: Shown in Settings → Extensions → Plugins, in the plugin approval prompt, or by `--plugin-index`.
+      placeholder: "1.21"
   - type: input
     id: upstream
     attributes:
@@ -39,34 +46,28 @@ body:
     id: projects_version
     attributes:
       label: OpenCode Projects release tested
-      placeholder: v0.1.1
+      placeholder: v0.2.0
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
       label: What happens
-      description: Installer refusal, checksum mismatch, patch failure, or interface problem after install.
+      description: Approval prompt text, manifest/contract error, section not rendered, or interface problem.
     validations:
       required: true
   - type: textarea
-    id: patch_check
+    id: plugin_state
     attributes:
-      label: Patch check output
-      description: Optional. Result of `git apply --check` or `git am` against a clean upstream checkout.
-      render: text
-  - type: textarea
-    id: asar
-    attributes:
-      label: app.asar checksum
-      description: Optional. SHA-256 of the new pristine `resources\app.asar` and its size.
+      label: Plugin state output
+      description: Optional. Settings → Extensions → Plugins state, or `opencode-desktop.exe --plugin-index` output with personal paths cropped.
       render: text
   - type: checkboxes
     id: confirmations
     attributes:
       label: Confirmations
       options:
-        - label: I understand that only 2.4.2 is currently supported.
+        - label: I understand that only OpenCode Desktop 2.6.x with Plugin API contract 1.21 is currently supported.
           required: true
-        - label: I have not attached tokens, session databases or personal data.
+        - label: I have not attached tokens, session databases, legacy-data.js or personal data.
           required: true
