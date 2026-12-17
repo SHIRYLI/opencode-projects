@@ -16,7 +16,7 @@ Plugin API (contract `1.21`), replacing the patched `app.asar` of v0.1.x.
 - Folder creation, renaming and deletion through host menus and dialogs; deleting a
   folder returns its sessions to **No project** without deleting sessions.
 - Session menu (**Move to** folder / **No project** / **New folder…**) and
-  drag-and-drop onto folders or **No project**.
+  experimental pointer drag-and-drop (not fully tested) onto folders or **No project**.
 - Opening a session from a folder row in a tab; active session highlight.
 - Collapsible folders with persisted state, per-folder counters and a `!N` badge for
   saved links to sessions missing from OpenCode.
@@ -80,8 +80,9 @@ Plugin API (contract `1.21`), replacing the patched `app.asar` of v0.1.x.
 - Known Plugin API limitation: the stock OpenCode sessions/tabs list remains visible
   below **Projects**; the API does not provide a way to hide or collapse it while keeping
   plugin sidebar sections visible.
-- Automated headless checks do not exercise pointer drag-and-drop; moving a session via
-  the **Move to** menu is covered instead.
+- Pointer drag-and-drop is experimental and not fully tested: automated headless checks
+  do not exercise it and it was not separately confirmed during user acceptance. Moving a
+  session via the **Move to** menu is covered instead.
 
 ## [0.1.1] - 2026-11-27
 

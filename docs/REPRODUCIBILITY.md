@@ -86,7 +86,8 @@ session IDs in repository text files, and runs the 13 unit tests.
   install/uninstall/restore flow was tested there without touching the working profile.
 
 Not covered by automated or confirmed manual evidence: pointer drag-and-drop between
-rows (the headless runner cannot reproduce it; the **Move to** menu is tested instead),
+rows (experimental, not fully tested; the headless runner cannot reproduce it and it was
+not separately confirmed during user acceptance; the **Move to** menu is tested instead),
 OpenCode Desktop 2.6.3, Windows 10 x64 runtime, and macOS/Linux. See
 [docs/COMPATIBILITY.md](COMPATIBILITY.md) for the full list.
 

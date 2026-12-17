@@ -26,8 +26,8 @@ working directories, the databases, or session history.
   sessions to **No project** and removes its saved links (including links to missing
   sessions); sessions themselves are never deleted.
 - **Move sessions** between folders from the session menu (**Move to**), including
-  creating a new folder on the way, or by dragging a session onto a folder or onto
-  **No project**.
+  creating a new folder on the way. Pointer drag-and-drop onto a folder or **No project**
+  is available as an **experimental, not fully tested** alternative.
 - **Open sessions** from a folder row in a new tab; the active session is highlighted.
 - **Collapsible folders** with a persisted state and a per-folder session counter.
 - **Scrollable folders**: an expanded folder shows up to four session rows in its own
@@ -180,7 +180,8 @@ opencode-projects-v0.2.0/
   a folder keeps every session; its sessions return to **No project**.
 - **Move a session**: open the session menu (`...`) → **Move to** → choose a folder,
   **No project**, or **New folder…**. The current folder is checked.
-- **Drag and drop**: drag a session row onto a folder row or onto **No project**.
+- **Drag and drop (experimental, not fully tested)**: drag a session row onto a folder
+  row or onto **No project**. Use **Move to** if dragging does not respond.
 - **Open a session**: click the session row. It opens in a tab; the active session is
   highlighted.
 - **Collapse**: click the chevron next to the folder. The state is remembered across
@@ -266,14 +267,15 @@ verification notes, including functions not covered by automated checks.
   Native layout choices that hide the sidebar (such as top tabs) hide the Projects
   section together with it.
 - Folder order is the creation/import order; folders cannot be reordered and
-  drag-and-drop moves sessions, not folders.
+  pointer drag-and-drop (experimental) moves sessions, not folders.
 - Missing sessions are counted per folder (`!N`) and summarized in the folder menu,
   not rendered as individual rows.
-- The **Move to** menu is the primary way to move a session and is covered by the
-  automated checks. Drag-and-drop uses the host's public drag/drop API and the same
-  assignment code, but could not be exercised by the headless test runner; pointer
-  drag-and-drop is therefore not covered by confirmed automated testing. If dragging
-  does not respond in your build, use the session menu.
+- **Pointer drag-and-drop is experimental and not fully tested.** The **Move to** menu
+  is the primary way to move a session and is covered by the automated checks.
+  Drag-and-drop uses the host's public drag/drop API and the same assignment code, but
+  could not be exercised by the headless test runner and was not separately confirmed
+  during user acceptance. If dragging does not respond in your build, use the session
+  menu.
 - The stock OpenCode sessions/tabs list duplication is a known Plugin API limitation,
   not a release blocker: only additive sidebar sections are exposed, so the plugin
   cannot hide or collapse the native list without also losing the Projects section in

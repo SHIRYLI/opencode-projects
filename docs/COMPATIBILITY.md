@@ -90,10 +90,11 @@ project tables, and it never creates native `navigation.groups`.
 
 ### Not confirmed by automated checks
 
-- **Pointer drag-and-drop** between rows is implemented with the public `ui.dragItem` /
-  `ui.dropZone` API and shares the same assignment code as the menu, but could not be
-  exercised by the headless script runner. Moving via **Move to** is covered instead.
-  No separate drag-and-drop evidence was recorded during user acceptance.
+- **Pointer drag-and-drop (experimental, not fully tested)** between rows is implemented
+  with the public `ui.dragItem` / `ui.dropZone` API and shares the same assignment code as
+  the menu, but could not be exercised by the headless script runner. Moving via
+  **Move to** is covered instead. No separate drag-and-drop evidence was recorded during
+  user acceptance.
 - **OpenCode Desktop 2.6.3**: its plugin spec declares contract `1.21`, but the plugin
   was not run on 2.6.3 and support is not claimed.
 - **Windows 10 x64**: the installer scripts target Windows 10/11 x64, but runtime

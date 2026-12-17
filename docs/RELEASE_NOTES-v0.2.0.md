@@ -2,6 +2,8 @@
 
 Release date: 2026-12-18
 
+Русская версия: [docs/RELEASE_NOTES-v0.2.0.ru.md](https://github.com/SHIRYLI/opencode-projects/blob/main/docs/RELEASE_NOTES-v0.2.0.ru.md)
+
 OpenCode Projects is an independent, community-developed plugin maintained by CODELITH
 TECHNOLOGIES. It is not affiliated with, endorsed by, or officially supported by the
 OpenCode development team.
@@ -23,8 +25,9 @@ The plugin requests no capabilities, makes no network calls and has no telemetry
 - **Projects sidebar section** (`sidebar.section` slot) next to the stock session list:
   - create, rename and delete folders through host menus and dialogs; deleting a folder
     returns its sessions to **No project** without deleting any session;
-  - move a session via the **Move to** menu (folder, **No project**, **New folder…**) or
-    by drag-and-drop onto a folder or **No project**;
+  - move a session via the **Move to** menu (folder, **No project**, **New folder…**);
+    the **Move to** menu is the primary tested path. Pointer drag-and-drop onto a folder
+    or **No project** is **experimental and not fully tested**;
   - open a session from a folder row in a tab, with the active session highlighted;
   - collapsible folders with persisted state, per-folder counters and a `!N` badge for
     saved links to sessions that OpenCode no longer reports;
@@ -92,10 +95,11 @@ not runtime-tested. See [docs/COMPATIBILITY.md](COMPATIBILITY.md) for details.
   additive sidebar sections, so the plugin cannot hide or collapse the native
   sessions/tabs list while keeping the **Projects** section visible. This duplication is
   a known Plugin API limitation, not a release blocker.
-- **Pointer drag-and-drop** is implemented with the public `ui.dragItem` / `ui.dropZone`
-  API and shares the assignment code with the **Move to** menu, but it could not be
-  exercised by the automated headless runner. No separate drag-and-drop evidence was
-  recorded during user acceptance; use **Move to** if dragging does not respond.
+- **Pointer drag-and-drop is experimental and not fully tested.** It is implemented with
+  the public `ui.dragItem` / `ui.dropZone` API and shares the assignment code with the
+  **Move to** menu, but it could not be exercised by the automated headless runner. No
+  separate drag-and-drop evidence was recorded during user acceptance; use **Move to** if
+  dragging does not respond.
 - The active session reveal relies on the session list reported by the host; links to
   sessions missing from OpenCode stay stored and are shown only as a `!N` badge.
 
@@ -172,7 +176,8 @@ and the plugin Store stay intact. Restore a specific backup with
 
 The release publishes `SHA256SUMS.txt` next to the ZIP. Its first line is the SHA-256 of
 `opencode-projects-v0.2.0.zip`; the remaining lines list every extracted file. The
-extracted archive also contains the same per-file manifest as `SHA256SUMS.txt`.
+extracted archive contains the same per-file manifest as `SHA256SUMS.txt`. Verify the
+downloaded archive against the first line of the published outer `SHA256SUMS.txt`.
 
 Plugin files shipped in v0.2.0:
 
@@ -208,8 +213,9 @@ Plugin files shipped in v0.2.0:
   synthetic databases, including installation and uninstall from the final v0.2.0
   archive, without touching the working profile or running OpenCode process.
 
-Not confirmed by automated or separate manual evidence: pointer drag-and-drop, OpenCode
-Desktop 2.6.3, Windows 10 x64 runtime, macOS and Linux. See
+Not confirmed by automated or separate manual evidence: pointer drag-and-drop
+(experimental, not fully tested), OpenCode Desktop 2.6.3, Windows 10 x64 runtime, macOS
+and Linux. See
 [docs/COMPATIBILITY.md](COMPATIBILITY.md#not-confirmed-by-automated-checks).
 
 ## Security and privacy
