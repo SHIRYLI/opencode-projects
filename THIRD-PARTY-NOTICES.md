@@ -2,12 +2,15 @@
 
 ## OpenCode Desktop
 
-This project is an unofficial plugin for the OpenCode Desktop interface.
+OpenCode Projects is an independent, community-developed plugin maintained by CODELITH
+TECHNOLOGIES. It is not affiliated with, endorsed by, or officially supported by the
+OpenCode development team.
 
 - Project: OpenCode
 - Source: <https://github.com/anomalyco/opencode>
-- Host version used for testing: **OpenCode Desktop 2.6.1** (Plugin API contract `1.21`;
-  the 2.6.3 plugin spec also declares contract `1.21`)
+- Host version used for testing: **OpenCode Desktop 2.6.1** on Windows 11 x64 (Plugin
+  API contract `1.21`; the 2.6.3 plugin spec also declares contract `1.21`, but 2.6.3 was
+  not runtime-tested and is not claimed supported)
 - License: MIT, Copyright (c) 2025 opencode
 
 The MIT license text is reproduced in [LICENSE](LICENSE).
@@ -40,5 +43,7 @@ this project.
 
 ## Trademarks
 
-OpenCode and the OpenCode logo are the property of their respective owners. This
-project is not affiliated with, endorsed by, or sponsored by the OpenCode team.
+OpenCode and the OpenCode logo are the property of their respective owners. OpenCode
+Projects is an independent, community-developed plugin maintained by CODELITH
+TECHNOLOGIES. It is not affiliated with, endorsed by, or officially supported by the
+OpenCode development team.

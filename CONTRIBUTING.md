@@ -6,8 +6,9 @@ preferred over broad rewrites.
 ## Before opening an issue
 
 - Read [SUPPORT.md](SUPPORT.md) and [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
-- Confirm the setup is supported: OpenCode Desktop **2.6.x** (Plugin API contract
-  `1.21`), Windows 10/11 **x64** for the installer, OpenCode Projects **v0.2.0**.
+- Confirm the setup is supported: OpenCode Desktop **2.6.1** (Plugin API contract
+  `1.21`, runtime-tested), Windows 11 **x64** tested (Windows 10/11 **x64** supported by
+  the installer scripts), OpenCode Projects **v0.2.0**.
 - Search existing issues. Duplicates are closed with a link.
 - Use the matching issue form. Blank issues are disabled so that reports include the
   details needed to reproduce them.
@@ -74,7 +75,7 @@ A pull request that changes the plugin or installer should report:
 
 - `node --test tests/` passes (add tests for logic changes);
 - `node scripts\verify.mjs` passes all checks;
-- the affected flows were exercised in OpenCode Desktop 2.6.x (installed plugin with
+- the affected flows were exercised in OpenCode Desktop 2.6.1 (installed plugin with
   trust approval, or `--plugin-dir` against an isolated profile / `RUNE_DIRS_ROOT`);
 - persistence across a restart, the v0.1.x import (if touched) and uninstall/rollback
   were checked on an isolated profile;

@@ -7,10 +7,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        v0.2.0 targets OpenCode Desktop 2.6.x with Plugin API contract 1.21. OpenCode is not
-        patched; the plugin is loaded from the data folder's `plugins` directory. Use this form
-        to report a new OpenCode Desktop version, its plugin contract, and what changed.
-        Do not include tokens, API keys, session databases, legacy-data.js or personal data.
+        v0.2.0 targets OpenCode Desktop 2.6.1 with Plugin API contract 1.21, the only version
+        runtime-tested so far. OpenCode is not patched; the plugin is loaded from the data
+        folder's `plugins` directory. Use this form to report a new OpenCode Desktop version,
+        its plugin contract, and what changed. Do not include tokens, API keys, session
+        databases, legacy-data.js or personal data.
   - type: input
     id: opencode_version
     attributes:
@@ -67,7 +68,7 @@ body:
     attributes:
       label: Confirmations
       options:
-        - label: I understand that only OpenCode Desktop 2.6.x with Plugin API contract 1.21 is currently supported.
+        - label: I understand that only OpenCode Desktop 2.6.1 with Plugin API contract 1.21 is runtime-tested and currently claimed supported.
           required: true
         - label: I have not attached tokens, session databases, legacy-data.js or personal data.
           required: true

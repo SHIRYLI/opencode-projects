@@ -4,18 +4,6 @@ All notable changes to OpenCode Projects are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
-
-### Fixed
-
-- **Projects sidebar layout**: the section header stays fixed, the body scrolls when
-  several folders are expanded, and each expanded folder (or **No project**) shows at
-  most four session rows in its own bounded scroll box, so a large folder no longer
-  pushes the remaining folders out of the section.
-- The active session is revealed automatically when a folder is expanded or when the
-  routed session changes, and the bounded list re-reveals it after collapse/expand.
-- Folder rows and **No project** now show a folder icon in the native style.
-
 ## [0.2.0] - 2026-12-18
 
 Complete reimplementation as a standalone plugin for the official OpenCode Desktop
@@ -52,14 +40,25 @@ Plugin API (contract `1.21`), replacing the patched `app.asar` of v0.1.x.
 - Documentation for compatibility, migration from v0.1.x, upstream update policy,
   reproducibility and project statistics.
 
+### Fixed
+
+- **Projects sidebar layout**: the section header stays fixed, the body scrolls when
+  several folders are expanded, and each expanded folder (or **No project**) shows at
+  most four session rows in its own bounded scroll box, so a large folder no longer
+  pushes the remaining folders out of the section.
+- The active session is revealed automatically when a folder is expanded or when the
+  routed session changes, and the bounded list re-reveals it after collapse/expand.
+- Folder rows and **No project** show a folder icon in the native style.
+
 ### Changed
 
 - Installation is now copying a plugin folder under `<data>/plugins/opencode-projects/`
   and approving it in OpenCode; approval is tied to the SHA-256 of the plugin files.
 - Project state lives in the plugin's own Store instead of `drafts.sqlite`
   (`virtual-projects` / `sidebar.view` keys).
-- Supported target is OpenCode Desktop 2.6.x with Plugin API contract `1.21` (tested on
-  2.6.1; contract `1.21` also confirmed in 2.6.3) instead of OpenCode Desktop 2.4.2.
+- Supported target is OpenCode Desktop 2.6.1 with Plugin API contract `1.21` instead of
+  OpenCode Desktop 2.4.2. Other versions, including 2.6.3, are not claimed supported
+  until they pass runtime testing (the 2.6.3 plugin spec still declares contract `1.21`).
 - Localization moved to `plugin/opencode-projects/locales/en.json` and `ru.json`
   (29 keys).
 - Old v0.1.x patch, source snapshot, scripts and screenshots moved to `legacy/v0.1/`
@@ -73,10 +72,16 @@ Plugin API (contract `1.21`), replacing the patched `app.asar` of v0.1.x.
 
 ### Compatibility
 
-- OpenCode Desktop 2.6.x with Plugin API contract `1.21`.
-- Windows 10/11 x64 for the installer scripts; plugin is portable CommonJS.
-- Upgrading from v0.1.x requires an official OpenCode Desktop 2.6.x installation; the
+- OpenCode Desktop 2.6.1 with Plugin API contract `1.21` (runtime-tested).
+- Windows 11 x64 runtime-tested; installer scripts target Windows 10/11 x64 with
+  PowerShell 5.1+; the plugin itself is portable CommonJS.
+- Upgrading from v0.1.x requires an official OpenCode Desktop 2.6.1 installation; the
   old 2.4.2 patched `app.asar` must not be carried over.
+- Known Plugin API limitation: the stock OpenCode sessions/tabs list remains visible
+  below **Projects**; the API does not provide a way to hide or collapse it while keeping
+  plugin sidebar sections visible.
+- Automated headless checks do not exercise pointer drag-and-drop; moving a session via
+  the **Move to** menu is covered instead.
 
 ## [0.1.1] - 2026-11-27
 

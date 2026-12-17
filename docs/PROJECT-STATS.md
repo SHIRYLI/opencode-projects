@@ -5,14 +5,17 @@ numbers below come from GitHub's public interface and are a snapshot, not a dash
 
 ## v0.2.0 status — 2026-12-18
 
-v0.2.0 is prepared as a plugin for OpenCode Desktop 2.6.x (Plugin API contract `1.21`).
-No public release metrics exist for it yet; refresh the baseline after publishing using
-the procedure below. Internal, non-telemetry quality counts from the repository itself:
+v0.2.0 is prepared as a plugin for OpenCode Desktop 2.6.1 (Plugin API contract `1.21`,
+runtime-tested on Windows 11 x64; user acceptance passed on 2026-12-18). Other versions,
+including 2.6.3, are not claimed supported. No public release metrics exist for it yet;
+refresh the baseline after publishing using the procedure below. Internal, non-telemetry
+quality counts from the repository itself:
 
 | Metric | Value | Source |
 | --- | --- | --- |
 | Unit tests | 13 passing | `node --test tests/` |
 | Verification checks | 7 passing | `node scripts/verify.mjs` |
+| Real-machine user acceptance | Passed on OpenCode Desktop 2.6.1 (Windows 11 x64) | User report, 2026-12-18 |
 | Telemetry, network calls or accounts | 0 | Source review |
 | Plugin capabilities requested | none | `plugin/opencode-projects/plugin.toml` |
 | CI or automated workflows | None | No workflow files |

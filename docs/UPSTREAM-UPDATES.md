@@ -5,8 +5,9 @@ tied to a Plugin API **contract version**, not to a patched application binary. 
 document defines how a new upstream OpenCode Desktop release is evaluated and how a
 compatible project release is produced.
 
-Supported base: **OpenCode Desktop 2.6.x**, Plugin API contract **`1.21`** (tested on
-2.6.1; the 2.6.3 plugin spec still declares contract `1.21`).
+Supported base: **OpenCode Desktop 2.6.1**, Plugin API contract **`1.21`** (runtime-tested
+on Windows 11 x64). The 2.6.3 plugin spec still declares contract `1.21`, but 2.6.3 is not
+runtime-tested and is not claimed supported until it passes the checks below.
 
 ## Principles
 

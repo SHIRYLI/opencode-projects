@@ -1,7 +1,9 @@
 ﻿# Support
 
-OpenCode Projects is maintained by one person as an unofficial OpenCode Desktop plugin.
-Support is best effort and happens in this repository's issue tracker.
+OpenCode Projects is an independent, community-developed plugin maintained by CODELITH
+TECHNOLOGIES. It is not affiliated with, endorsed by, or officially supported by the
+OpenCode development team. Support is best effort and happens in this repository's
+issue tracker.
 
 ## Where to ask
 
@@ -19,8 +21,10 @@ maintainers to support this plugin there.
 
 ## Before posting
 
-1. Read [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Only OpenCode Desktop 2.6.x with
-   Plugin API contract `1.21` on Windows 10/11 x64 (for the installer) is supported.
+1. Read [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Only OpenCode Desktop 2.6.1 with
+   Plugin API contract `1.21` is runtime-tested and claimed supported: Windows 11 x64
+   tested, installer scripts target Windows 10/11 x64. Other versions, including 2.6.3,
+   are not claimed supported until runtime-tested.
 2. Search open and closed issues.
 3. Reproduce once from a clean launch.
 4. Collect the details below.
@@ -64,8 +68,8 @@ Close OpenCode completely first. The installer keeps the previous plugin copy un
 `%APPDATA%\rune-opencode.stable\plugin-backups\`, and `uninstall.ps1 -RestoreBackup
 <path>` restores one. OpenCode itself is not modified, so removing the plugin folder
 always returns the stock interface and stock sidebar. If an old v0.1.x patched
-`app.asar` is still present in OpenCode, reinstall OpenCode Desktop 2.6.x from the
-official source; do not apply a 2.4.2 `app.asar` backup to 2.6.x.
+`app.asar` is still present in OpenCode, reinstall OpenCode Desktop 2.6.1 from the
+official source; do not apply a 2.4.2 `app.asar` backup to 2.6.1.
 
 ## Response expectations
 

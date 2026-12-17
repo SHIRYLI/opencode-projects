@@ -3,18 +3,18 @@
 [![Latest release](https://img.shields.io/github/v/release/SHIRYLI/opencode-projects?style=flat-square&label=release&labelColor=111111&color=555555)](https://github.com/SHIRYLI/opencode-projects/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/SHIRYLI/opencode-projects?style=flat-square&label=license&labelColor=111111&color=555555)](LICENSE)
 [![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-555555?style=flat-square&labelColor=111111)](#requirements)
-[![OpenCode 2.6.x](https://img.shields.io/badge/OpenCode-2.6.x-555555?style=flat-square&labelColor=111111)](#compatibility)
+[![OpenCode 2.6.1](https://img.shields.io/badge/OpenCode-2.6.1-555555?style=flat-square&labelColor=111111)](#compatibility)
 [![Downloads](https://img.shields.io/github/downloads/SHIRYLI/opencode-projects/total?style=flat-square&label=downloads&labelColor=111111&color=555555)](https://github.com/SHIRYLI/opencode-projects/releases)
 
-Virtual project folders for **OpenCode Desktop 2.6.x**, implemented as a standalone
+Virtual project folders for **OpenCode Desktop 2.6.1**, implemented as a standalone
 plugin for the official Plugin API (contract `1.21`). OpenCode itself is not patched.
+2.6.1 is the only OpenCode Desktop version runtime-tested for this release; see
+[Compatibility](#compatibility).
 
 Organize sidebar sessions into custom folders without changing real project IDs,
 working directories, the databases, or session history.
 
-> **This is an unofficial plugin for OpenCode Desktop.**
-> It is not published by the OpenCode team and is not affiliated with or endorsed by
-> them. Use it at your own risk.
+> **Independent project.** OpenCode Projects is an independent, community-developed plugin maintained by CODELITH TECHNOLOGIES. It is not affiliated with, endorsed by, or officially supported by the OpenCode development team. Use it at your own risk.
 
 ![OpenCode Projects sidebar](docs/screenshots/sidebar-en.png)
 
@@ -57,8 +57,8 @@ patched `app.asar`; see [Upgrading from v0.1.x](#upgrading-from-v01x).
 
 | Requirement | Value |
 | --- | --- |
-| OpenCode Desktop | **2.6.x** with Plugin API contract `1.21` (tested on 2.6.1; contract `1.21` also confirmed in 2.6.3) |
-| Operating system | Windows 10/11 x64 for the installer scripts; the plugin itself is plain CommonJS |
+| OpenCode Desktop | **2.6.1** with Plugin API contract `1.21` (runtime-tested; other versions are not claimed supported until tested) |
+| Operating system | Windows 11 x64 tested with OpenCode Desktop 2.6.1; installer scripts target Windows 10/11 x64 with PowerShell 5.1+; the plugin itself is plain CommonJS |
 | PowerShell | 5.1 or newer (for `scripts\install.ps1`, `uninstall.ps1`, `package-release.ps1`) |
 | Node.js | 22.5 or newer, only for importing v0.1.x data (`node:sqlite`) or running the dev scripts |
 
@@ -110,6 +110,24 @@ v0.1.x profile to import (or when `-NoMigration` is passed).
    is tied to the SHA-256 of the plugin files: editing or replacing a file asks again.
    The plugin can also be inspected, reloaded or switched off in
    **Settings → Extensions → Plugins**.
+
+### Updating an existing v0.2.0 installation
+
+Close OpenCode Desktop normally and run the installer from the extracted new archive
+with `-NoMigration`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1 -NoMigration -WaitMinutes 10
+```
+
+The installer first backs up the current plugin folder under
+`%APPDATA%\rune-opencode.stable\plugin-backups\opencode-projects-<timestamp>\` and then
+replaces only the plugin files. OpenCode's plugin Store (`folders`, `assignments`,
+`collapsed`, `meta`) is not touched, so existing folders, session assignments and
+collapse state remain in place. `-NoMigration` skips the one-time v0.1.x import; the
+installed copy's `legacy-data.js` becomes the empty stub, while the previous copy
+(including any generated migration data) stays in the backup. Start OpenCode Desktop and
+approve the updated plugin when prompted, because file hashes have changed.
 
 ### Manual installation
 
@@ -179,9 +197,9 @@ groups are never created or modified.
 ## Upgrading from v0.1.x
 
 v0.1.x replaced `resources\app.asar` in OpenCode Desktop 2.4.2. v0.2.0 is a plugin for
-official OpenCode Desktop 2.6.x and does not patch any OpenCode file.
+official OpenCode Desktop 2.6.1 and does not patch any OpenCode file.
 
-1. Restore an official OpenCode Desktop installation and update it normally to 2.6.x.
+1. Restore an official OpenCode Desktop installation and update it to 2.6.1.
    Do **not** apply an old 2.4.2 `app.asar` backup over a newer OpenCode version.
 2. Install v0.2.0 with `scripts\install.ps1`. If the old
    `%APPDATA%\ai.opencode.desktop\drafts.sqlite` is still present, the installer
@@ -226,13 +244,16 @@ are not deleted by the uninstaller.
 
 | OpenCode Projects | OpenCode Desktop | Plugin API | Platform | Status |
 | --- | --- | --- | --- | --- |
-| v0.2.0 | 2.6.x | contract `1.21` | Windows 10/11 x64 (installer); plugin is portable | Supported (tested on 2.6.1; contract `1.21` also in 2.6.3) |
+| v0.2.0 | 2.6.1 | contract `1.21` | Windows 11 x64 tested (installer scripts target Windows 10/11 x64; plugin is portable) | Supported and runtime-tested; user acceptance passed on 2026-12-18 |
+| — | 2.6.3 | contract `1.21` declared in its plugin spec | not runtime-tested | Not claimed supported until runtime-tested |
 | v0.1.1 / v0.1.0 | 2.4.2 | — (patched `app.asar`) | Windows 10/11 x64 | Legacy; archived in `legacy/v0.1/` |
 | — | any other version | — | any | Not supported |
 
-The plugin targets Plugin API contract `1.21`, which is the same in the OpenCode Desktop
-2.6.1 and 2.6.3 plugin specs. It was tested on OpenCode Desktop 2.6.1. See
-[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for the full matrix and verification notes.
+The plugin targets Plugin API contract `1.21` and was runtime-tested only on OpenCode
+Desktop 2.6.1 on Windows 11 x64. The OpenCode Desktop 2.6.3 plugin spec still declares
+contract `1.21`, but 2.6.3 was not runtime-tested and is not claimed supported. See
+[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for the full matrix, user acceptance and
+verification notes, including functions not covered by automated checks.
 
 ## Limitations
 
@@ -250,13 +271,20 @@ The plugin targets Plugin API contract `1.21`, which is the same in the OpenCode
   not rendered as individual rows.
 - The **Move to** menu is the primary way to move a session and is covered by the
   automated checks. Drag-and-drop uses the host's public drag/drop API and the same
-  assignment code, but is not exercised by the headless test runner; if dragging does
-  not respond in your build, use the session menu.
+  assignment code, but could not be exercised by the headless test runner; pointer
+  drag-and-drop is therefore not covered by confirmed automated testing. If dragging
+  does not respond in your build, use the session menu.
+- The stock OpenCode sessions/tabs list duplication is a known Plugin API limitation,
+  not a release blocker: only additive sidebar sections are exposed, so the plugin
+  cannot hide or collapse the native list without also losing the Projects section in
+  layouts that hide the sidebar.
 - Folders and links are local to this machine's OpenCode profile; there is no sync.
 - OpenCode's plugin API is versioned by contract. A future OpenCode release with a
   different contract may need a new project release; see
   [docs/UPSTREAM-UPDATES.md](docs/UPSTREAM-UPDATES.md).
-- This is an unofficial plugin, not affiliated with or endorsed by the OpenCode team.
+- This is an independent, community-developed plugin maintained by CODELITH
+  TECHNOLOGIES, not affiliated with, endorsed by, or officially supported by the OpenCode
+  development team.
 - No telemetry, network calls, API keys or user data are added by this project.
 
 ## Development and verification
@@ -307,6 +335,7 @@ locally in the installed plugin copy.
 - [Contributing](CONTRIBUTING.md) — issue and pull request rules.
 - [Security policy](SECURITY.md) — private vulnerability reporting.
 - [Compatibility matrix](docs/COMPATIBILITY.md) — supported OpenCode versions and verification.
+- [Release notes v0.2.0 (English)](docs/RELEASE_NOTES-v0.2.0.md) / [(Русский)](docs/RELEASE_NOTES-v0.2.0.ru.md).
 - [Migration from v0.1.x](docs/MIGRATION-v0.1.md) — what the old-data import reads and writes.
 - [Upstream update policy](docs/UPSTREAM-UPDATES.md) — how new OpenCode releases are handled.
 - [Project statistics](docs/PROJECT-STATS.md) — how the project is measured without telemetry.

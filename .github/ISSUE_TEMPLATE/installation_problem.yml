@@ -47,7 +47,7 @@ body:
     id: opencode_version
     attributes:
       label: OpenCode Desktop version
-      placeholder: 2.6.3
+      placeholder: 2.6.1
     validations:
       required: true
   - type: input

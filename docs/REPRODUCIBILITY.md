@@ -12,7 +12,7 @@ JSON, TOML, Markdown, PowerShell).
 | --- | --- |
 | Plugin id / version | `opencode-projects` `0.2.0` |
 | Plugin API contract | `1.21` |
-| Tested OpenCode Desktop | 2.6.1 (Windows 10/11 x64); contract `1.21` also confirmed in the 2.6.3 plugin spec |
+| Tested OpenCode Desktop | 2.6.1 on Windows 11 x64 (build 26100); the 2.6.3 plugin spec also declares contract `1.21`, but 2.6.3 was not runtime-tested and is not claimed supported |
 | Runtime dependencies | None (CommonJS modules inside OpenCode's plugin runtime) |
 | Dev/installer requirements | Node.js 22.5+ (migration + tests use built-in `node:sqlite`), PowerShell 5.1+ |
 | Tag | `v0.2.0` (points at the release commit; recorded in the release notes) |
@@ -59,19 +59,36 @@ session IDs in repository text files, and runs the 13 unit tests.
 
 ### Verification performed for v0.2.0
 
-- `node --test tests/` — 13 tests pass.
-- `node scripts/verify.mjs` — 7 checks pass.
+- `node --test tests/` - 13 tests pass.
+- `node scripts/verify.mjs` - 7 checks pass.
 - Headless `opencode-desktop.exe` 2.6.1 with synthetic fixture and legacy-shaped data:
-  5 folders, counters, dangling badges, collapse state, migration toast, RU and EN
-  locales; interactive checks of session tab opening, folder/session menus, rename and
-  delete dialogs, move to folder, move to a new folder and expand "No project".
+  5 folders, 19 assignments (14 present, 5 dangling), counters, dangling badges,
+  collapse state, migration toast, RU and EN locales, dark and light themes.
+- P5.1 sidebar layout and active-reveal checks in the headless runner: fixed section
+  header, bounded per-folder lists (4 rows / 112 pt with own scroll), scrolling section
+  body, folder icons, active row revealed on expand, after remount, after scrolling and
+  after switching sessions; interactive checks of session tab opening, folder/session
+  menus, rename and delete dialogs, move to folder via the **Move to** menu, move to a
+  new folder, and expand "No project".
 - Live run against an isolated copy of a stable profile with `--live
   --harness-writes`: Store written to the isolated `opencode.sqlite`
   (`folders`, `assignments`, `collapsed`, `meta`), restart preserves collapse state,
   import is not repeated and no duplicate folders appear.
+- Real-machine user acceptance on OpenCode Desktop 2.6.1, Windows 11 x64: the P5.1
+  build was installed into the working profile and the user reported that the interface
+  and basic functions work correctly (2026-12-18). A read-only post-acceptance snapshot
+  confirmed the installed files match the release source and the plugin Store retained
+  5 folders, 19 unique assignments, 14 present / 5 missing sessions and collapse flags.
 - Installer, uninstaller and backup restore exercised on a temporary data folder with
   synthetic databases; the repository stub stayed empty and the working profile and
   running OpenCode process were not touched.
+- The final v0.2.0 release archive was extracted into a temporary folder and its
+  install/uninstall/restore flow was tested there without touching the working profile.
+
+Not covered by automated or confirmed manual evidence: pointer drag-and-drop between
+rows (the headless runner cannot reproduce it; the **Move to** menu is tested instead),
+OpenCode Desktop 2.6.3, Windows 10 x64 runtime, and macOS/Linux. See
+[docs/COMPATIBILITY.md](COMPATIBILITY.md) for the full list.
 
 ## Legacy release v0.1.1 (archived)
 
@@ -89,7 +106,8 @@ production artifact:
 
 Changes in v0.1.1 were limited to the corrected patch, the archive layout, installer
 paths/version strings and documentation. Do not restore a 2.4.2 `app.asar` backup over
-OpenCode 2.6.x; uninstall the old modification via the official OpenCode installer.
+OpenCode 2.6.1 or any newer OpenCode version; uninstall the old modification via the
+official OpenCode installer.
 
 ## Legacy release v0.1.0 (archived)
 

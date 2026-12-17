@@ -7,10 +7,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form only for a supported setup: OpenCode Desktop 2.6.x (Plugin API contract
-        1.21), Windows 10/11 x64, OpenCode Projects v0.2.0. For a different OpenCode version
-        use the compatibility form. Do not include tokens, API keys, session databases,
-        generated `legacy-data.js` or personal data.
+        Use this form only for a supported setup: OpenCode Desktop 2.6.1 (Plugin API contract
+        1.21, runtime-tested), Windows 11 x64 (installer scripts target Windows 10/11 x64),
+        OpenCode Projects v0.2.0. For a different OpenCode version use the compatibility
+        form. Do not include tokens, API keys, session databases, generated
+        `legacy-data.js` or personal data.
   - type: textarea
     id: summary
     attributes:
@@ -25,7 +26,7 @@ body:
       label: Steps to reproduce
       description: Exact steps, starting from a known state.
       placeholder: |
-        1. Start OpenCode Desktop 2.6.x with the plugin enabled.
+        1. Start OpenCode Desktop 2.6.1 with the plugin enabled.
         2. Create a folder, move a session into it...
         3. ...
     validations:
@@ -54,7 +55,7 @@ body:
     attributes:
       label: OpenCode Desktop version
       description: From the About dialog, Settings or the executable file version.
-      placeholder: 2.6.3
+      placeholder: 2.6.1
     validations:
       required: true
   - type: input
@@ -97,7 +98,7 @@ body:
     attributes:
       label: Confirmations
       options:
-        - label: I am using OpenCode Desktop 2.6.x with Plugin API contract 1.21.
+        - label: I am using OpenCode Desktop 2.6.1 with Plugin API contract 1.21.
           required: true
         - label: I searched existing issues and did not find a duplicate.
           required: true
